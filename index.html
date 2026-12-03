@@ -224,6 +224,15 @@ table.log-tbl{width:100%;border-collapse:collapse;font-size:13px;}
   50%{ box-shadow:0 0 18px 5px rgba(240,153,123,0.95); }
 }
 .dk-ov-stat.aas-unread{ animation:aasUnreadGlow 1.6s ease-in-out infinite; }
+@keyframes aasTileFlash{0%,100%{box-shadow:0 0 6px 1px rgba(217,70,239,0.5);border-color:rgba(217,70,239,0.5);}50%{box-shadow:0 0 22px 6px rgba(239,68,68,0.9);border-color:#ef4444;}}
+#ov-aas-tile.aas-new{animation:aasTileFlash 1.2s ease-in-out infinite;}
+#overview-stats-bar .dk-ov-stat{flex:1;padding:12px 24px!important;}
+#overview-stats-bar .dk-ov-val{font-size:34px!important;}
+#overview-stats-bar .dk-ov-lbl{font-size:12px!important;}
+@keyframes injTileFlash{0%,100%{box-shadow:0 0 6px 1px rgba(251,191,36,0.5);}50%{box-shadow:0 0 22px 6px rgba(239,68,68,0.9);border-color:#ef4444;}}
+#ov-injury-tile.inj-new{animation:injTileFlash 1.2s ease-in-out infinite;}
+@media(max-width:1100px){#panel-overview [style*="grid-template-columns:repeat(6,1fr)"]{grid-template-columns:repeat(3,1fr)!important;}}
+
 @keyframes injuryUnreadGlow{
   0%,100%{ box-shadow:0 0 6px 1px rgba(251,191,36,0.55); }
   50%{ box-shadow:0 0 18px 5px rgba(251,191,36,0.95); }
@@ -607,6 +616,36 @@ table.dk-rtbl tr.grand td{background:var(--dk-gold)!important;color:#0a0e14!impo
     font-family: 'Barlow Condensed', Arial, sans-serif; font-size: 15px; font-weight: 700;
     letter-spacing: 0.5px; cursor: pointer; }
 
+
+/* ── Site Logs/Reports tiles — matched to AMS_Manager_ReadOnly ── */
+#panel-overview .dk-action-tile{border-radius:12px;box-shadow:none;transition:border-color .15s,transform .1s;}
+#panel-overview .dk-action-tile:active{transform:scale(0.97);}
+#panel-overview .dk-action-tile:hover{border-color:var(--dk-gold);}
+#panel-overview .dk-at-label{font-size:12px;font-weight:700;letter-spacing:0.3px;text-transform:uppercase;}
+@media(max-width:900px){#panel-overview [style*="grid-template-columns:repeat(5,1fr)"]{grid-template-columns:repeat(3,1fr)!important;}}
+@keyframes commsPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(1.05)}}
+/* ── Body Worn Camera log (from ReadOnly) ── */
+.bwc-flt{display:flex;flex-direction:column;gap:3px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--dk-text2);}
+.bwc-flt select,.bwc-flt input{background:var(--dk-bg);border:1px solid var(--dk-border);color:var(--dk-text);padding:6px 9px;border-radius:6px;font-size:12px;font-family:inherit;text-transform:none;letter-spacing:0;font-weight:400;min-height:32px;}
+body .dk-btn.bwc-quick-on,body .dk-btn.bwc-red-btn{background:rgba(239,68,68,0.15)!important;border-color:#ef4444!important;color:#dc2626!important;font-weight:700;}
+.bwc-sum-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px;}
+.bwc-sum-card{background:var(--dk-bg);border:1px solid var(--dk-border);border-radius:8px;padding:10px 12px;}
+.bwc-sum-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--dk-text2);margin-bottom:4px;}
+.bwc-sum-val{font-size:18px;font-weight:800;line-height:1.2;}
+.bwc-sum-sub{font-size:11px;color:var(--dk-text3);margin-top:3px;}
+@media(max-width:800px){.bwc-sum-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ── Burnside client report card ── */
+#bcr-card .bcr-in{width:100%;background:var(--white);border:1px solid var(--border2);color:var(--text);padding:8px 10px;border-radius:6px;font-size:13px;outline:none;font-family:inherit;}
+#bcr-card textarea.bcr-in{resize:vertical;line-height:1.45;}
+#bcr-card .bcr-sec{border:1px solid var(--border2);border-radius:8px;padding:10px 14px;margin-top:10px;}
+#bcr-card .bcr-sec summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--text);}
+#bcr-card .bcr-sec[open] summary{margin-bottom:10px;}
+#bcr-card .bcr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+#bcr-card .bcr-grid label,#bcr-card .bcr-lbl{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);margin-bottom:4px;}
+#bcr-card .bcr-mtg{width:100%;border-collapse:collapse;}
+#bcr-card .bcr-mtg th{text-align:left;font-size:11px;text-transform:uppercase;color:var(--text3);padding:4px;}
+#bcr-card .bcr-mtg td{padding:3px 4px;vertical-align:top;}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js">
 </script>
@@ -631,6 +670,7 @@ table.dk-rtbl tr.grand td{background:var(--dk-gold)!important;color:#0a0e14!impo
 <div class="nav-bar">
   <div class="back-btn" id="nav-back-btn" onclick="goBack()">&larr; Back</div>
   <div class="home-btn" onclick="showTab('landing')">🏠 Home</div>
+  <div class="home-btn" onclick="showTab('admin');renderAdminTab();" style="margin-left:auto;">⚙ Admin</div>
 </div>
 
 <!-- Site selector bar (shows on report/log tabs) -->
@@ -712,14 +752,121 @@ table.dk-rtbl tr.grand td{background:var(--dk-gold)!important;color:#0a0e14!impo
 <div class="panel dark-panel" id="panel-overview" style="background:var(--dk-bg);min-height:calc(100vh - 110px);">
   <div style="max-width:1500px;margin:0 auto;padding:24px 32px;">
 
-  <!-- Action tiles -->
-  <div class="dk-action-tiles">
-    <div class="dk-action-tile" onclick="showTab('log')"><span class="dk-at-icon">📋</span><span class="dk-at-label">Incident Log</span></div>
-    <div class="dk-action-tile" onclick="showTab('reports');renderReportsTab();"><span class="dk-at-icon">📊</span><span class="dk-at-label">Reports</span></div>
-    <div class="dk-action-tile" onclick="showTab('equipment')"><span class="dk-at-icon">📦</span><span class="dk-at-label">Equipment</span></div>
-    <div class="dk-action-tile" onclick="openPOIPicker()"><span class="dk-at-icon">📍</span><span class="dk-at-label">POI</span></div>
-    <div class="dk-action-tile" onclick="showTab('admin');renderAdminTab();"><span class="dk-at-icon">⚙</span><span class="dk-at-label">Admin</span></div>
+  <!-- Refresh bar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+    <div id="ov-sync-status" style="font-size:12px;color:var(--dk-text3);">Loading sites…</div>
+    <button onclick="refreshOverview()" id="ov-refresh-btn" style="background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.4);color:#a5b4fc;padding:8px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;">
+      <span id="ov-refresh-icon">↺</span> Refresh
+    </button>
   </div>
+
+  <!-- ── ROW 1: Main navigation ─────────────────────────────────────────── -->
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:10px;">
+
+    <div class="dk-action-tile" onclick="showTab('log')" style="padding:18px 20px;display:flex;align-items:center;gap:16px;background:rgba(234,179,8,0.2);border-color:rgba(234,179,8,0.6);">
+      <span class="dk-at-icon" style="font-size:28px;margin:0;">📋</span>
+      <div>
+        <div class="dk-at-label" style="font-size:15px;margin-bottom:6px;color:#fef9c3;">Incident Log</div>
+        <div style="display:flex;gap:12px;">
+          <span style="font-size:12px;color:var(--dk-text3);">This month: <strong id="ov-stat-this-month" style="color:#fcd34d;">—</strong></span>
+          <span style="font-size:12px;color:var(--dk-text3);">Last 12M: <strong id="ov-stat-12m" style="color:#fcd34d;">—</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dk-action-tile" onclick="showTab('comms')" style="padding:18px 14px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(99,102,241,0.2);border-color:rgba(99,102,241,0.5);">
+      <span class="dk-at-icon" style="font-size:26px;margin:0;">📨</span>
+      <span class="dk-at-label" style="color:#a5b4fc;">Comms Log</span>
+      <div id="ov-comms-badge" style="display:none;position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px;background:#ef4444;color:#fff;animation:commsPulse 0.8s infinite;">NEW</div>
+    </div>
+
+    <div class="dk-action-tile" onclick="showTab('reports');renderReportsTab();" style="padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(59,130,246,0.2);border-color:rgba(59,130,246,0.5);">
+      <span class="dk-at-icon" style="font-size:26px;margin:0;">📊</span>
+      <span class="dk-at-label" style="color:#93c5fd;">Reports</span>
+    </div>
+  </div>
+
+  <!-- ── ROW 2: Registers ───────────────────────────────────────────────── -->
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:10px;">
+
+    <div class="dk-action-tile" id="ov-isolations-tile" onclick="openAllIsolationsModal()" style="padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;background:rgba(132,204,22,0.2);border-color:rgba(132,204,22,0.5);">
+      <span style="font-size:22px;">🔒</span>
+      <span class="dk-at-label" style="color:#bef264;">Isolated</span>
+      <span id="ov-isolations-count" style="font-size:20px;font-weight:800;color:#bef264;">—</span>
+    </div>
+
+    <div class="dk-action-tile" id="ov-permits-tile" onclick="openAllPermitsModal()" style="padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;background:rgba(139,92,246,0.2);border-color:rgba(139,92,246,0.5);">
+      <span style="font-size:22px;">📋</span>
+      <span class="dk-at-label" style="color:#c4b5fd;">Active Permits</span>
+      <span id="ov-permits-count" style="font-size:20px;font-weight:800;color:#c4b5fd;">—</span>
+    </div>
+
+    <div class="dk-action-tile" id="ov-keys-tile" onclick="openAllKeysModal()" style="padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;background:rgba(6,182,212,0.2);border-color:rgba(6,182,212,0.5);">
+      <span style="font-size:22px;">🔑</span>
+      <span class="dk-at-label" style="color:#67e8f9;">Keys Out</span>
+      <span id="ov-keys-count" style="font-size:20px;font-weight:800;color:#67e8f9;">—</span>
+    </div>
+
+    <div class="dk-action-tile" id="ov-lost-tile" onclick="openAllLostPropertyModal()" style="padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;background:rgba(236,72,153,0.2);border-color:rgba(236,72,153,0.5);">
+      <span style="font-size:22px;">🎒</span>
+      <span class="dk-at-label" style="color:#f9a8d4;">Lost Property</span>
+      <span id="ov-lost-count" style="font-size:20px;font-weight:800;color:#f9a8d4;">—</span>
+    </div>
+
+    <div class="dk-action-tile" id="ov-bwc-tile" onclick="openAllBwcModal()" title="Body Worn Camera Log — records awaiting uploading of footage" style="padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;background:rgba(239,68,68,0.2);border-color:rgba(239,68,68,0.5);">
+      <span style="font-size:22px;">🎥</span>
+      <span class="dk-at-label" style="color:#fca5a5;">BWC Awaiting Upload</span>
+      <span id="ov-bwc-count" style="font-size:20px;font-weight:800;color:#fca5a5;">—</span>
+    </div>
+  </div>
+
+  <!-- ── ROW 3: Links & Compliance ────────────────────────────────────── -->
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:24px;">
+    <div class="dk-action-tile" onclick="openAllFaultsModal()" style="padding:14px;display:flex;align-items:center;gap:12px;position:relative;background:rgba(249,115,22,0.2);border-color:rgba(249,115,22,0.5);">
+      <span style="font-size:24px;">⚠️</span>
+      <div>
+        <div class="dk-at-label" style="color:#fdba74;">Equipment Faults</div>
+        <div id="ov-faults-sub" style="font-size:11px;color:var(--dk-text3);margin-top:2px;">Loading…</div>
+      </div>
+      <div id="ov-faults-badge" style="display:none;position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px;background:#f59e0b;color:#000;animation:commsPulse 0.8s infinite;">!</div>
+    </div>
+    <div class="dk-action-tile" id="ov-eqout-tile" onclick="showTab('equipment')" title="Equipment Register — items currently signed out" style="padding:14px;display:flex;align-items:center;gap:12px;position:relative;background:rgba(148,163,184,0.15);border-color:rgba(148,163,184,0.5);">
+      <span style="font-size:24px;">📦</span>
+      <div>
+        <div class="dk-at-label" style="color:#cbd5e1;">Equipment Out <span id="ov-eqout-count" style="font-size:15px;font-weight:800;margin-left:4px;">—</span></div>
+        <div id="ov-eqout-sub" style="font-size:11px;color:var(--dk-text3);margin-top:2px;">&nbsp;</div>
+      </div>
+    </div>
+    <div class="dk-action-tile" id="ov-ppe-tile" onclick="openAllPPEModal()" title="All PPE inspections" style="padding:14px;display:flex;align-items:center;gap:12px;position:relative;background:rgba(93,202,165,0.18);border-color:rgba(93,202,165,0.5);">
+      <span style="font-size:24px;">🦺</span>
+      <div>
+        <div class="dk-at-label" style="color:#5DCAA5;">PPE Checks <span id="ov-ppe-count" style="font-size:15px;font-weight:800;margin-left:4px;">—</span></div>
+        <div id="ov-ppe-sub" style="font-size:11px;color:var(--dk-text3);margin-top:2px;">&nbsp;</div>
+      </div>
+    </div>
+    <div class="dk-action-tile" id="ov-aas-tile" onclick="showTab('aas');renderAASPanel();" style="padding:14px;display:flex;align-items:center;gap:12px;position:relative;background:rgba(217,70,239,0.2);border-color:rgba(217,70,239,0.5);">
+      <span style="font-size:24px;">⚔️</span>
+      <div>
+        <div class="dk-at-label" style="color:#f0abfc;">Acts Against Security <span id="ov-aas-count" style="font-size:15px;font-weight:800;margin-left:4px;">—</span></div>
+        <div id="ov-aas-sub" style="font-size:11px;color:var(--dk-text3);margin-top:2px;">Loading…</div>
+      </div>
+      <div id="ov-aas-badge" style="display:none;position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px;background:#ef4444;color:#fff;animation:commsPulse 0.8s infinite;">NEW</div>
+    </div>
+    <div class="dk-action-tile" id="ov-injury-tile" onclick="openAllInjuryModal()" title="All Workplace Injury reports" style="padding:14px;display:flex;align-items:center;gap:12px;position:relative;background:rgba(251,191,36,0.15);border-color:rgba(251,191,36,0.5);">
+      <span style="font-size:24px;">🩹</span>
+      <div>
+        <div class="dk-at-label" style="color:#FBBF24;">Workplace Injury <span id="ov-injury-count" style="font-size:15px;font-weight:800;margin-left:4px;">—</span></div>
+        <div id="ov-injury-sub" style="font-size:11px;color:var(--dk-text3);margin-top:2px;">&nbsp;</div>
+      </div>
+      <div id="ov-injury-badge" style="display:none;position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px;background:#ef4444;color:#fff;animation:commsPulse 0.8s infinite;">NEW</div>
+    </div>
+    <div class="dk-action-tile" onclick="openPOIPicker()" style="padding:14px;display:flex;align-items:center;gap:12px;background:rgba(20,184,166,0.2);border-color:rgba(20,184,166,0.5);">
+      <span style="font-size:24px;">📍</span>
+      <span class="dk-at-label" style="color:#99f6e4;">POI Register</span>
+    </div>
+  </div>
+
+
 
   <div class="page-hdr" style="margin-bottom:20px;">
     <div>
@@ -755,6 +902,61 @@ table.dk-rtbl tr.grand td{background:var(--dk-gold)!important;color:#0a0e14!impo
   </div>
 </div>
 
+<!-- ═══ COMMS LOG (matched to ReadOnly) ═══ -->
+<div class="panel dark-panel" id="panel-comms" style="background:var(--dk-bg);min-height:calc(100vh - 110px);padding:24px 32px;">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="page-hdr" style="margin-bottom:20px;">
+      <div>
+        <div class="page-title" style="color:var(--dk-text);font-size:22px;">📨 Comms Log — Manager View</div>
+        <div class="page-sub" style="color:var(--dk-text2);" id="comms-panel-sub">Messages sent to guards · Guard messages flagged for manager attention</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <select id="comms-site-filter" onchange="renderCommsPanel()" style="background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none;color-scheme:dark;">
+          <option value="__all__">All Sites</option>
+        </select>
+        <select id="comms-priority-filter" onchange="renderCommsPanel()" style="background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none;color-scheme:dark;">
+          <option value="">All Priorities</option>
+          <option value="Action Required">🔴 Action Required</option>
+          <option value="Urgent">🟡 Urgent</option>
+          <option value="Routine">🟢 Routine</option>
+        </select>
+        <label style="display:flex;align-items:center;gap:6px;color:var(--dk-text2);font-size:13px;cursor:pointer;">
+          <input type="checkbox" id="comms-unread-only" onchange="renderCommsPanel()"> Unread only
+        </label>
+      </div>
+    </div>
+
+    <!-- Manager compose form -->
+    <div style="background:var(--dk-bg2);border:1px solid #1e3040;border-left:3px solid var(--dk-gold);border-radius:10px;padding:18px;margin-bottom:22px;">
+      <div style="font-size:12px;font-weight:700;color:var(--dk-gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px;">📤 Send Message to Site</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div>
+          <label style="font-size:11px;color:var(--dk-text3);font-weight:700;text-transform:uppercase;display:block;margin-bottom:4px;">Site <span style="color:#ef4444;">*</span></label>
+          <select id="mgr-comms-site" style="width:100%;background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none;color-scheme:dark;">
+            <option value="">— Select site —</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--dk-text3);font-weight:700;text-transform:uppercase;display:block;margin-bottom:4px;">Your Name <span style="color:#ef4444;">*</span></label>
+          <input type="text" id="mgr-comms-author" placeholder="e.g. Centre Manager" style="width:100%;background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none;">
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--dk-text3);font-weight:700;text-transform:uppercase;display:block;margin-bottom:4px;">Priority</label>
+          <select id="mgr-comms-priority" style="width:100%;background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none;color-scheme:dark;">
+            <option value="Routine">🟢 Routine</option>
+            <option value="Urgent">🟡 Urgent</option>
+            <option value="Action Required">🔴 Action Required</option>
+          </select>
+        </div>
+      </div>
+      <textarea id="mgr-comms-message" placeholder="Enter your message for the security team…" style="width:100%;background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:10px 12px;border-radius:8px;font-size:14px;outline:none;resize:vertical;min-height:80px;line-height:1.5;margin-bottom:12px;"></textarea>
+      <button onclick="postManagerComms()" style="background:rgba(201,151,58,0.2);border:1px solid rgba(201,151,58,0.5);color:var(--dk-gold);padding:10px 24px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">📤 Post Message to Guards</button>
+    </div>
+
+    <div id="comms-panel-list"></div>
+  </div>
+</div>
+
 <!-- ═══ MONTHLY REPORT ═══ -->
 <div class="panel dark-panel" id="panel-monthly" style="background:var(--dk-bg);min-height:calc(100vh - 110px);padding:24px 32px;">
   <!-- ── CENTRE INCIDENTS COMPARISON (top) ── -->
@@ -782,7 +984,7 @@ table.dk-rtbl tr.grand td{background:var(--dk-gold)!important;color:#0a0e14!impo
   <div style="padding-top:16px;">
   <div class="page-hdr" style="margin-bottom:16px;">
     <div>
-      <div class="page-title" style="color:var(--dk-text);font-size:21px;" id="monthly-title">Monthly Report</div>
+      <div class="page-title" style="color:var(--dk-text);font-size:21px;" id="monthly-title">Monthly Stats</div>
       <div class="page-sub" style="color:var(--dk-text2);">Current month vs same month prior year · Sign-on/off excluded</div>
     </div>
     <div style="display:flex;gap:10px;align-items:center;">
@@ -1320,13 +1522,17 @@ table.dk-rtbl tr.grand td{background:var(--dk-gold)!important;color:#0a0e14!impo
       <div style="font-size:28px;margin-bottom:8px;">📝</div>
       <div style="font-size:14px;font-weight:700;color:var(--dk-text);">Paper Log</div>
     </div>
+    <div id="report-tab-historical" onclick="switchReportTab('historical')" style="background:var(--dk-panel);border:1px solid var(--dk-border);border-radius:10px;padding:22px 16px;cursor:pointer;text-align:center;transition:border-color .15s;" onmouseover="this.style.borderColor='var(--dk-gold)'" onmouseout="this.style.borderColor=adminView==='historical'?'var(--dk-gold)':'var(--dk-border)'">
+      <div style="font-size:28px;margin-bottom:8px;">📅</div>
+      <div style="font-size:14px;font-weight:700;color:var(--dk-text);">Historical Data</div>
+    </div>
     <div onclick="showTab('ytd')" style="background:var(--dk-panel);border:1px solid var(--dk-border);border-radius:10px;padding:22px 16px;cursor:pointer;text-align:center;transition:border-color .15s;" onmouseover="this.style.borderColor='var(--dk-gold)'" onmouseout="this.style.borderColor='var(--dk-border)'">
       <div style="font-size:28px;margin-bottom:8px;">📈</div>
       <div style="font-size:14px;font-weight:700;color:var(--dk-text);">YTD Summary</div>
     </div>
     <div onclick="showTab('monthly')" style="background:var(--dk-panel);border:1px solid var(--dk-border);border-radius:10px;padding:22px 16px;cursor:pointer;text-align:center;transition:border-color .15s;" onmouseover="this.style.borderColor='var(--dk-gold)'" onmouseout="this.style.borderColor='var(--dk-border)'">
       <div style="font-size:28px;margin-bottom:8px;">📊</div>
-      <div style="font-size:14px;font-weight:700;color:var(--dk-text);">Monthly Report</div>
+      <div style="font-size:14px;font-weight:700;color:var(--dk-text);">Monthly Stats</div>
     </div>
     <div id="report-tab-checkpoint" onclick="switchReportTab('checkpoint')" style="background:var(--dk-panel);border:1px solid var(--dk-border);border-radius:10px;padding:22px 16px;cursor:pointer;text-align:center;transition:border-color .15s;" onmouseover="this.style.borderColor='var(--dk-gold)'" onmouseout="this.style.borderColor=reportView==='checkpoint'?'var(--dk-gold)':'var(--dk-border)'">
       <div style="font-size:28px;margin-bottom:8px;">📍</div>
@@ -1366,6 +1572,91 @@ table.dk-rtbl tr.grand td{background:var(--dk-gold)!important;color:#0a0e14!impo
     <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
       <button class="btn btn-primary" onclick="generateReport()" style="font-size:14px;padding:11px 24px;">📄 Generate PDF Report</button>
       <span style="font-size:12px;color:var(--text3);">Opens in a new tab → Ctrl+P → Save as PDF</span>
+    </div>
+  </div>
+
+
+  <!-- Burnside client monthly report (replaces the standalone Report Builder) -->
+  <div class="settings-card" id="bcr-card" style="border-left:3px solid #BF8F00;">
+    <h3>🏢 Burnside Village — Client Monthly Report</h3>
+    <p>The full client report (meeting minutes, company documents, HR, training matrix, incident tracking, WHS&amp;E, legislation, initiatives, KPI and roster hours). Incident figures come straight from the Manager using the same counts as Monthly Stats. Your typed sections are saved automatically and carried over to next month.</p>
+    <div id="bcr-nosite" style="display:none;padding:12px 14px;border-radius:6px;background:#fff7e6;border:1px solid #f0c36d;color:#7a5500;font-size:13px;margin-bottom:10px;">No Burnside site is set up in this Manager yet. Add it under Admin → Sites to use this report.</div>
+    <div class="field-row">
+      <label>Reporting Month</label>
+      <select id="bcr-month" class="bcr-in" onchange="bcrMonthChanged()" style="flex:1;min-width:200px;"></select>
+    </div>
+
+    <details class="bcr-sec" open>
+      <summary>1. Meeting Minutes</summary>
+      <div class="bcr-grid">
+        <div><label>Date of Meeting</label><input id="bcr-mtg-date" class="bcr-in" placeholder="e.g. 16/04/2026"></div>
+        <div><label>Time</label><input id="bcr-mtg-time" class="bcr-in" placeholder="e.g. 01:00 PM"></div>
+        <div><label>Client Participants</label><input id="bcr-mtg-client" class="bcr-in" placeholder="e.g. Ping, Mark, Jodie"></div>
+        <div><label>AMS Participants</label><input id="bcr-mtg-ams" class="bcr-in" placeholder="e.g. Jeremy, Matt"></div>
+        <div><label>Prepared By (AMS Representative)</label><input id="bcr-mtg-prep" class="bcr-in" placeholder="e.g. Jeremy Canham"></div>
+        <div><label>Date Distributed</label><input id="bcr-mtg-dist" class="bcr-in" placeholder="e.g. 13/05/2026"></div>
+      </div>
+      <div class="bcr-lbl" style="margin-top:12px;">Items Discussed &amp; Actions</div>
+      <div id="bcr-minutes"></div>
+    </details>
+
+    <details class="bcr-sec">
+      <summary>2. Company Documentation</summary>
+      <div class="bcr-grid">
+        <div><label>Public Liability Insurance</label><input id="bcr-doc1" class="bcr-in"></div>
+        <div><label>Workcover</label><input id="bcr-doc2" class="bcr-in"></div>
+        <div><label>AMS Security Licence</label><input id="bcr-doc3" class="bcr-in"></div>
+        <div><label>Emailed to Burnside Management</label><input id="bcr-doc4" class="bcr-in"></div>
+      </div>
+    </details>
+
+    <details class="bcr-sec">
+      <summary>3. HR / Staff Movement</summary>
+      <textarea id="bcr-hr" class="bcr-in" rows="4" placeholder="e.g. A total of 8 guards worked at Burnside Village during May 2026..."></textarea>
+    </details>
+
+    <details class="bcr-sec">
+      <summary>4 &amp; 10. Training Matrix and Roster Hours (from the monthly Excel)</summary>
+      <p style="font-size:12px;margin:0 0 8px;">These two sections aren't kept in the Manager, so they still come from the monthly Excel file. Only the <strong>Trainee Report</strong> and <strong>Timesheet Planned VS Actual Rep</strong> sheets are read. Incident figures come from the Manager, not the Excel.</p>
+      <input type="file" id="bcr-xlsx" accept=".xlsx,.xls" onchange="bcrLoadExcel(this)" style="font-size:13px;">
+      <div id="bcr-xlsx-status" style="font-size:12px;margin-top:8px;"></div>
+    </details>
+
+    <details class="bcr-sec">
+      <summary>5. Security Incident Tracking (automatic)</summary>
+      <div id="bcr-inc-preview" style="font-size:13px;"></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;cursor:pointer;">
+        <input type="checkbox" id="bcr-notes-all" onchange="bcrRenderIncidentPreview()"> Include incidents without a SIR / Ref number in the incident notes
+      </label>
+    </details>
+
+    <details class="bcr-sec">
+      <summary>6. WHS&amp;E Reporting</summary>
+      <textarea id="bcr-whs" class="bcr-in" rows="3" placeholder="Nothing to report for this period."></textarea>
+      <div id="bcr-whs-auto" style="font-size:12px;margin-top:6px;"></div>
+    </details>
+
+    <details class="bcr-sec">
+      <summary>7. Changes in Best Practice or Legislation</summary>
+      <div style="font-size:12px;margin-bottom:6px;">One bullet point per line.</div>
+      <textarea id="bcr-legis" class="bcr-in" rows="4"></textarea>
+    </details>
+
+    <details class="bcr-sec">
+      <summary>8. Innovative Initiatives &amp; Continual Improvement</summary>
+      <div style="font-size:12px;margin-bottom:6px;">One bullet point per line.</div>
+      <textarea id="bcr-init" class="bcr-in" rows="6"></textarea>
+    </details>
+
+    <details class="bcr-sec">
+      <summary>9. KPI Review</summary>
+      <textarea id="bcr-kpi" class="bcr-in" rows="3" placeholder="e.g. Jodie to forward KPI results for the period."></textarea>
+    </details>
+
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button class="btn btn-primary" onclick="bcrGenerate()" style="font-size:14px;padding:11px 24px;background:#1F3864;border-color:#1F3864;">🏢 Generate Burnside Report</button>
+      <button class="btn btn-outline" onclick="bcrResetMonthly()" style="font-size:12px;" title="Clears the meeting, HR, WHS&amp;E and KPI fields and the Excel data, ready for a new month. Company documents, legislation and initiatives are kept.">Start New Month</button>
+      <span style="font-size:12px;color:var(--text3);">Opens in a new tab → Print → Save as PDF</span>
     </div>
   </div>
 
@@ -1502,6 +1793,63 @@ table.dk-rtbl tr.grand td{background:var(--dk-gold)!important;color:#0a0e14!impo
     <div id="pl-no-site" style="color:var(--dk-text3);font-size:13px;text-align:center;padding:40px;">Select a site above to begin.</div>
   </div>
   </div>
+  <!-- Historical sub-panel -->
+  <div id="report-sub-historical" style="display:none;">
+<div class="page-hdr">
+    <div>
+      <div class="page-title">📅 Historical Data Entry</div>
+      <div class="page-sub">Enter monthly incident totals for any site — generates historical records for reporting</div>
+    </div>
+  </div>
+
+  <div style="background:rgba(93,202,165,0.08);border:1px solid rgba(201,151,58,0.2);border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:var(--dk-gold-light,#e8b85a);">
+    💡 Records generated here are flagged as <strong>historical</strong> — they appear in reports and charts but are clearly marked so you know they were entered from stats rather than logged in real time.
+  </div>
+
+  <!-- Site + Month selector -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end;margin-bottom:20px;">
+    <div>
+      <label style="font-size:11px;font-weight:700;color:var(--dk-text3);text-transform:uppercase;display:block;margin-bottom:5px;">Site</label>
+      <select id="hist-site" onchange="initHistorical()" style="width:100%;background:var(--dk-bg2);border:1px solid #1e3040;color:var(--dk-text);padding:9px 12px;border-radius:7px;font-size:13px;outline:none;color-scheme:dark;"></select>
+    </div>
+    <div>
+      <label style="font-size:11px;font-weight:700;color:var(--dk-text3);text-transform:uppercase;display:block;margin-bottom:5px;">Month</label>
+      <select id="hist-month" style="width:100%;background:var(--dk-bg2);border:1px solid #1e3040;color:var(--dk-text);padding:9px 12px;border-radius:7px;font-size:13px;outline:none;color-scheme:dark;">
+        <option>January</option><option>February</option><option>March</option><option>April</option>
+        <option>May</option><option>June</option><option>July</option><option>August</option>
+        <option>September</option><option>October</option><option>November</option><option>December</option>
+      </select>
+    </div>
+    <div>
+      <label style="font-size:11px;font-weight:700;color:var(--dk-text3);text-transform:uppercase;display:block;margin-bottom:5px;">Year</label>
+      <select id="hist-year" style="width:100%;background:var(--dk-bg2);border:1px solid #1e3040;color:var(--dk-text);padding:9px 12px;border-radius:7px;font-size:13px;outline:none;color-scheme:dark;"></select>
+    </div>
+    <button onclick="loadHistoricalCounts()" class="dk-btn" style="padding:9px 18px;font-size:13px;">Load</button>
+  </div>
+
+  <!-- Existing records warning -->
+  <div id="hist-config-warn" style="display:none;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#F5C26B;"></div>
+  <input type="file" id="hist-config-file" accept=".json" style="display:none;" onchange="(function(inp){const site=sites.find(s=>s.id===document.getElementById('hist-site').value);const f=inp.files[0];inp.value='';if(!site||!f)return;importSiteConfigFile(f,{expectCode:site.code,onDone:loadHistoricalCounts});})(this)">
+  <div id="hist-existing-warn" style="display:none;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#F0997B;"></div>
+
+  <!-- Category counts grid -->
+  <div id="hist-cats-grid" style="display:none;">
+    <div style="font-size:14px;font-weight:700;color:var(--dk-text);margin-bottom:14px;" id="hist-grid-title">Enter incident counts</div>
+    <div id="hist-cats-body" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:20px;"></div>
+    <div style="display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--dk-border);">
+      <div style="font-size:13px;color:var(--dk-text3);">Total incidents: <strong id="hist-total" style="color:var(--dk-text);">0</strong></div>
+      <div style="margin-left:auto;display:flex;gap:10px;">
+        <button onclick="clearHistoricalCounts()" class="dk-btn" style="font-size:13px;">Clear All</button>
+        <button onclick="deleteHistoricalMonth()" class="dk-btn" style="font-size:13px;color:#F0997B;border-color:rgba(239,68,68,0.3);">🗑 Delete Historical Records for this Month</button>
+        <button onclick="deleteAllRecordsForMonth()" class="dk-btn" style="font-size:13px;color:#ef4444;border-color:rgba(239,68,68,0.5);" title="Removes every record for this month — guard-entered and historical — so you can re-enter correct counts">🗑 Delete ALL Records for this Month</button>
+        <button onclick="saveHistoricalData()" style="background:#1d9e75;color:#000;border:none;border-radius:8px;padding:10px 28px;font-size:14px;font-weight:700;cursor:pointer;">💾 Save Historical Data</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hist-no-site" style="color:var(--dk-text3);font-size:13px;text-align:center;padding:40px;">Select a site above to begin.</div>
+  </div>
+
 </div>
 
 
@@ -1509,7 +1857,7 @@ table.dk-rtbl tr.grand td{background:var(--dk-gold)!important;color:#0a0e14!impo
   <div class="page-hdr">
     <div>
       <div class="page-title">⚙ Admin</div>
-      <div class="page-sub">Sites, historical data and backups</div>
+      <div class="page-sub">Sites, audit trail and backups</div>
     </div>
   </div>
 
@@ -1518,10 +1866,6 @@ table.dk-rtbl tr.grand td{background:var(--dk-gold)!important;color:#0a0e14!impo
     <div id="admin-tab-sites" onclick="switchAdminTab('sites')" style="background:var(--dk-panel);border:1px solid var(--dk-gold);border-radius:10px;padding:22px 16px;cursor:pointer;text-align:center;transition:border-color .15s;" onmouseover="this.style.borderColor='var(--dk-gold)'" onmouseout="this.style.borderColor=adminView==='sites'?'var(--dk-gold)':'var(--dk-border)'">
       <div style="font-size:28px;margin-bottom:8px;">🏢</div>
       <div style="font-size:14px;font-weight:700;color:var(--dk-text);">Sites</div>
-    </div>
-    <div id="admin-tab-historical" onclick="switchAdminTab('historical')" style="background:var(--dk-panel);border:1px solid var(--dk-border);border-radius:10px;padding:22px 16px;cursor:pointer;text-align:center;transition:border-color .15s;" onmouseover="this.style.borderColor='var(--dk-gold)'" onmouseout="this.style.borderColor=adminView==='historical'?'var(--dk-gold)':'var(--dk-border)'">
-      <div style="font-size:28px;margin-bottom:8px;">📅</div>
-      <div style="font-size:14px;font-weight:700;color:var(--dk-text);">Historical Data</div>
     </div>
     <div id="admin-tab-audit" onclick="switchAdminTab('audit')" style="background:var(--dk-panel);border:1px solid var(--dk-border);border-radius:10px;padding:22px 16px;cursor:pointer;text-align:center;transition:border-color .15s;" onmouseover="this.style.borderColor='var(--dk-gold)'" onmouseout="this.style.borderColor=adminView==='audit'?'var(--dk-gold)':'var(--dk-border)'">
       <div style="font-size:28px;margin-bottom:8px;">📋</div>
@@ -1580,63 +1924,6 @@ table.dk-rtbl tr.grand td{background:var(--dk-gold)!important;color:#0a0e14!impo
   </div>
 
   <div id="sites-list"></div>
-  </div>
-
-  <!-- Historical sub-panel -->
-  <div id="admin-sub-historical" style="display:none;">
-<div class="page-hdr">
-    <div>
-      <div class="page-title">📅 Historical Data Entry</div>
-      <div class="page-sub">Enter monthly incident totals for any site — generates historical records for reporting</div>
-    </div>
-  </div>
-
-  <div style="background:rgba(93,202,165,0.08);border:1px solid rgba(201,151,58,0.2);border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:var(--dk-gold-light,#e8b85a);">
-    💡 Records generated here are flagged as <strong>historical</strong> — they appear in reports and charts but are clearly marked so you know they were entered from stats rather than logged in real time.
-  </div>
-
-  <!-- Site + Month selector -->
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end;margin-bottom:20px;">
-    <div>
-      <label style="font-size:11px;font-weight:700;color:var(--dk-text3);text-transform:uppercase;display:block;margin-bottom:5px;">Site</label>
-      <select id="hist-site" onchange="initHistorical()" style="width:100%;background:var(--dk-bg2);border:1px solid #1e3040;color:var(--dk-text);padding:9px 12px;border-radius:7px;font-size:13px;outline:none;color-scheme:dark;"></select>
-    </div>
-    <div>
-      <label style="font-size:11px;font-weight:700;color:var(--dk-text3);text-transform:uppercase;display:block;margin-bottom:5px;">Month</label>
-      <select id="hist-month" style="width:100%;background:var(--dk-bg2);border:1px solid #1e3040;color:var(--dk-text);padding:9px 12px;border-radius:7px;font-size:13px;outline:none;color-scheme:dark;">
-        <option>January</option><option>February</option><option>March</option><option>April</option>
-        <option>May</option><option>June</option><option>July</option><option>August</option>
-        <option>September</option><option>October</option><option>November</option><option>December</option>
-      </select>
-    </div>
-    <div>
-      <label style="font-size:11px;font-weight:700;color:var(--dk-text3);text-transform:uppercase;display:block;margin-bottom:5px;">Year</label>
-      <select id="hist-year" style="width:100%;background:var(--dk-bg2);border:1px solid #1e3040;color:var(--dk-text);padding:9px 12px;border-radius:7px;font-size:13px;outline:none;color-scheme:dark;"></select>
-    </div>
-    <button onclick="loadHistoricalCounts()" class="dk-btn" style="padding:9px 18px;font-size:13px;">Load</button>
-  </div>
-
-  <!-- Existing records warning -->
-  <div id="hist-config-warn" style="display:none;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#F5C26B;"></div>
-  <input type="file" id="hist-config-file" accept=".json" style="display:none;" onchange="(function(inp){const site=sites.find(s=>s.id===document.getElementById('hist-site').value);const f=inp.files[0];inp.value='';if(!site||!f)return;importSiteConfigFile(f,{expectCode:site.code,onDone:loadHistoricalCounts});})(this)">
-  <div id="hist-existing-warn" style="display:none;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#F0997B;"></div>
-
-  <!-- Category counts grid -->
-  <div id="hist-cats-grid" style="display:none;">
-    <div style="font-size:14px;font-weight:700;color:var(--dk-text);margin-bottom:14px;" id="hist-grid-title">Enter incident counts</div>
-    <div id="hist-cats-body" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:20px;"></div>
-    <div style="display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--dk-border);">
-      <div style="font-size:13px;color:var(--dk-text3);">Total incidents: <strong id="hist-total" style="color:var(--dk-text);">0</strong></div>
-      <div style="margin-left:auto;display:flex;gap:10px;">
-        <button onclick="clearHistoricalCounts()" class="dk-btn" style="font-size:13px;">Clear All</button>
-        <button onclick="deleteHistoricalMonth()" class="dk-btn" style="font-size:13px;color:#F0997B;border-color:rgba(239,68,68,0.3);">🗑 Delete Historical Records for this Month</button>
-        <button onclick="deleteAllRecordsForMonth()" class="dk-btn" style="font-size:13px;color:#ef4444;border-color:rgba(239,68,68,0.5);" title="Removes every record for this month — guard-entered and historical — so you can re-enter correct counts">🗑 Delete ALL Records for this Month</button>
-        <button onclick="saveHistoricalData()" style="background:#1d9e75;color:#000;border:none;border-radius:8px;padding:10px 28px;font-size:14px;font-weight:700;cursor:pointer;">💾 Save Historical Data</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="hist-no-site" style="color:var(--dk-text3);font-size:13px;text-align:center;padding:40px;">Select a site above to begin.</div>
   </div>
 
   <!-- Audit Trail sub-panel -->
@@ -3938,6 +4225,8 @@ const CAT_ALIASES = [
   ['Shoplifting',               ['Theft from Retailer']],
   ['Stolen Property',           ['Theft — Customer / Staff / Contractor / Mall']],
   ['Drug Influence / Sharps',   ['Drug Related Activity']],
+  ['Disturbances (Assaults)',   ['Disturbance', 'Disturbances']],
+  ['Disturbances (& Assaults)', ['Disturbance', 'Disturbances']],
   ['Public Liability Incident', ['Slip / Trip / Fall — Customer']],
   ['Tenant',                    ['Tenants']],
   ['Customer',                  ['Other']],
@@ -4003,8 +4292,12 @@ function mapTypeToSiteCat(type, siteCode) {
         else {
         const dice  = (2 * inter) / (setT.size + setC.size);
         const subset = inter === Math.min(setT.size, setC.size);
-        if (subset && inter > 0) score = Math.max(score, 0.7 + 0.2 * dice);
-        else if (dice >= 0.6)    score = Math.max(score, dice * 0.9);
+        // Tie-break on word order: the logged type's leading word names the
+        // incident, so "Disturbances (Assaults)" goes to Disturbance, not Assault.
+        const firstIdx = Math.min(...shared.map(w => tTokens.indexOf(w)));
+        const lead = 0.02 * (1 - firstIdx / tTokens.length);
+        if (subset && inter > 0) score = Math.max(score, 0.7 + 0.2 * dice + lead);
+        else if (dice >= 0.6)    score = Math.max(score, dice * 0.9 + lead);
         }
       }
       if (Math.min(tCompact.length, c.compact.length) >= 5 &&
@@ -4482,9 +4775,17 @@ function markAASSeen(id) {
   seen.add(id);
   try { localStorage.setItem('ams_aas_seen_ids', JSON.stringify([...seen])); } catch(e) {}
 }
+// "New" = not yet opened on this computer AND dated within the last 7 days.
+// Older unopened reports stay counted in the totals but don't flash.
+function isRecentAAS(r) {
+  const d = new Date(String(r.date || r.createdAt || '').slice(0,10) + 'T00:00:00');
+  if (isNaN(d)) return false;
+  const cutoff = new Date(); cutoff.setHours(0,0,0,0); cutoff.setDate(cutoff.getDate() - 7);
+  return d >= cutoff;
+}
 function hasUnseenAAS() {
   const seen = getAASSeenIds();
-  return sites.some(s => (s.aasData||[]).some(r => !seen.has(r.id)));
+  return sites.some(s => (s.aasData||[]).some(r => !seen.has(r.id) && isRecentAAS(r)));
 }
 function loadSiteInjuries(id)   { try { return JSON.parse(localStorage.getItem('ams_site_injury_'+id)||'[]'); } catch { return []; } }
 function saveSiteInjuries(id,d) { try { localStorage.setItem('ams_site_injury_'+id, JSON.stringify(d)); } catch(e) { console.warn('Injury cache save skipped (storage full):', e.message); } }
@@ -4499,7 +4800,7 @@ function markInjurySeen(id) {
 }
 function hasUnseenInjury() {
   const seen = getInjurySeenIds();
-  return sites.some(s => (s.injuryData||[]).some(r => !seen.has(r.id)));
+  return sites.some(s => (s.injuryData||[]).some(r => !seen.has(r.id) && isRecentAAS(r)));
 }
 function loadSiteEQ(id)      { try { return JSON.parse(localStorage.getItem('ams_site_eq_'+id)||'[]'); } catch { return []; } }
 function saveSiteEQ(id,d)    { try { localStorage.setItem('ams_site_eq_'+id, JSON.stringify(d)); } catch(e) { console.warn('Equipment cache save skipped (storage full):', e.message); } }
@@ -4523,7 +4824,8 @@ window.addEventListener('DOMContentLoaded', () => {
     isolationData: loadSiteIsolations(s.id),
     permitData:    loadSitePermits(s.id),
     keysData:      loadSiteKeys(s.id),
-    injuryData:    loadSiteInjuries(s.id)
+    injuryData:    loadSiteInjuries(s.id),
+    bwcData:       loadSiteBwc(s.id)
   }));
   activeSiteId = sites.length ? sites[0].id : null;
 
@@ -4611,6 +4913,8 @@ function showTab(name, el) {
   if(name==='keys') { buildSiteChips(); renderKeysPanel(); }
   if(name==='equipment') { buildSiteChips(); renderEquipPanel(); }
   if(name==='sites')   { renderSitesSettings(); }
+  if(name==='overview') { renderOverview(); }
+  if(name==='comms')   { initCommsPanel(); }
   if(name==='applications') {
     if (!amsGetAccessConfig().appsDataUrl) {
       showToast('Employment Applications isn\'t connected yet — set it up under Admin on the landing page.', 'error');
@@ -4704,6 +5008,8 @@ function renderOverview() {
   const noSites = document.getElementById('overview-no-sites');
   const statBar = document.getElementById('overview-stats-bar');
   grid.innerHTML = '';
+  updateOverviewTiles();
+  updateCommsNavBadge();
 
   // Paper-log-only sites have no real per-incident data of their own (their
   // monthly totals live in a separate paperlog_<code>.json, not site.data) —
@@ -4730,6 +5036,7 @@ function renderOverview() {
   const allIsolationsOpen = dashSites.reduce((n,s)=>n+(s.isolationData||[]).filter(r=>r.status==='Isolated').length, 0);
   const allPermitsOpen = dashSites.reduce((n,s)=>n+(s.permitData||[]).filter(r=>r.status==='Active').length, 0);
   const allKeysOut = dashSites.reduce((n,s)=>n+(s.keysData||[]).filter(r=>r.status==='Out').length, 0);
+  const allEqOut = dashSites.reduce((n,s)=>n+(s.eqData||[]).filter(r=>!r.timeIn).length, 0);
 
   // Rolling 12 months prior to (not including) the current month, across all sites
   const nowAll = new Date();
@@ -4771,34 +5078,7 @@ function renderOverview() {
         <div class="dk-ov-val" style="color:#a3e635;font-size:34px;">${thisMonthAll}</div>
         <div class="dk-ov-lbl" style="color:#a3e635;font-size:11px;">${lastMonth||'This Month'}</div>
       </div>
-      <div class="dk-ov-stat" style="background:${allFaults.length>0?'rgba(239,159,39,0.1)':'rgba(100,136,154,0.08)'};border:1px solid ${allFaults.length>0?'rgba(239,159,39,0.4)':'rgba(100,136,154,0.3)'};border-radius:8px;padding:8px 20px;cursor:pointer;" onclick="openAllFaultsModal()" title="Click to view all equipment faults">
-        <div class="dk-ov-val" style="color:${allFaults.length>0?'#ef9f27':'#64889a'};">${allFaults.length>0?'⚠ ':''}${allFaults.length}</div>
-        <div class="dk-ov-lbl" style="color:${allFaults.length>0?'#ef9f27':'#64889a'};">Equip Faults</div>
-      </div>
-      <div class="dk-ov-stat" style="background:${allPPE>0?'rgba(93,202,165,0.1)':'rgba(100,136,154,0.08)'};border:1px solid ${allPPE>0?'rgba(93,202,165,0.4)':'rgba(100,136,154,0.3)'};border-radius:8px;padding:8px 20px;cursor:pointer;" onclick="openAllPPEModal()" title="Click to view all PPE inspections">
-        <div class="dk-ov-val" style="color:${allPPE>0?'#5DCAA5':'#64889a'};">${allPPE}</div>
-        <div class="dk-ov-lbl" style="color:${allPPE>0?'#5DCAA5':'#64889a'};">PPE Checks</div>
-      </div>
-      <div class="dk-ov-stat${aasUnread?' aas-unread':''}" style="background:${allAAS>0?'rgba(240,153,123,0.1)':'rgba(100,136,154,0.08)'};border:1px solid ${allAAS>0?'rgba(240,153,123,0.4)':'rgba(100,136,154,0.3)'};border-radius:8px;padding:8px 20px;cursor:pointer;" onclick="openAllAASModal()" title="Click to view all Acts vs Security">
-        <div class="dk-ov-val" style="color:${allAAS>0?'#F0997B':'#64889a'};">${allAAS}${aasUnread?' 🔴':''}</div>
-        <div class="dk-ov-lbl" style="color:${allAAS>0?'#F0997B':'#64889a'};">Acts vs Sec</div>
-      </div>
-      <div class="dk-ov-stat${injuryUnread?' injury-unread':''}" style="background:${allInjury>0?'rgba(251,191,36,0.1)':'rgba(100,136,154,0.08)'};border:1px solid ${allInjury>0?'rgba(251,191,36,0.4)':'rgba(100,136,154,0.3)'};border-radius:8px;padding:8px 20px;cursor:pointer;" onclick="openAllInjuryModal()" title="Click to view all Workplace Injury reports">
-        <div class="dk-ov-val" style="color:${allInjury>0?'#FBBF24':'#64889a'};">${allInjury}${injuryUnread?' 🔴':''}</div>
-        <div class="dk-ov-lbl" style="color:${allInjury>0?'#FBBF24':'#64889a'};">Workplace Injury</div>
-      </div>
-      <div class="dk-ov-stat" style="background:${allIsolationsOpen>0?'rgba(245,158,11,0.1)':'rgba(100,136,154,0.08)'};border:1px solid ${allIsolationsOpen>0?'rgba(245,158,11,0.4)':'rgba(100,136,154,0.3)'};border-radius:8px;padding:8px 20px;cursor:pointer;" onclick="openAllIsolationsModal()" title="Click to view the isolation register across all sites">
-        <div class="dk-ov-val" style="color:${allIsolationsOpen>0?'#f59e0b':'#64889a'};">${allIsolationsOpen>0?'🔒 ':''}${allIsolationsOpen}</div>
-        <div class="dk-ov-lbl" style="color:${allIsolationsOpen>0?'#f59e0b':'#64889a'};">Isolated</div>
-      </div>
-      <div class="dk-ov-stat" style="background:${allPermitsOpen>0?'rgba(55,138,221,0.1)':'rgba(100,136,154,0.08)'};border:1px solid ${allPermitsOpen>0?'rgba(55,138,221,0.4)':'rgba(100,136,154,0.3)'};border-radius:8px;padding:8px 20px;cursor:pointer;" onclick="openAllPermitsModal()" title="Click to view the permit register across all sites">
-        <div class="dk-ov-val" style="color:${allPermitsOpen>0?'#378add':'#64889a'};">${allPermitsOpen>0?'📝 ':''}${allPermitsOpen}</div>
-        <div class="dk-ov-lbl" style="color:${allPermitsOpen>0?'#378add':'#64889a'};">Active Permits</div>
-      </div>
-      <div class="dk-ov-stat" style="background:${allKeysOut>0?'rgba(139,92,246,0.1)':'rgba(100,136,154,0.08)'};border:1px solid ${allKeysOut>0?'rgba(139,92,246,0.4)':'rgba(100,136,154,0.3)'};border-radius:8px;padding:8px 20px;cursor:pointer;" onclick="openAllKeysModal()" title="Click to view the key register across all sites">
-        <div class="dk-ov-val" style="color:${allKeysOut>0?'#8b5cf6':'#64889a'};">${allKeysOut>0?'🔑 ':''}${allKeysOut}</div>
-        <div class="dk-ov-lbl" style="color:${allKeysOut>0?'#8b5cf6':'#64889a'};">Keys Out</div>
-      </div>`;
+`;
   }
 
   [...dashSites].sort((a,b)=>a.name.localeCompare(b.name)).forEach(s => {
@@ -5741,7 +6021,7 @@ function renderMonthly(idx) {
   const _cntShown = arr => arr.reduce((s,r) => s + (_allShownCats.includes(r.type)?1:0) + (r.secondary && r.secondary!==r.type && _allShownCats.includes(r.secondary)?1:0), 0);
   const cT=_cntShown(currData), pT=_cntShown(priorData), diff=cT-pT;
 
-  document.getElementById('monthly-title').textContent   = `Monthly Report — ${site?.name||''} · ${monthStr}`;
+  document.getElementById('monthly-title').textContent   = `Monthly Stats — ${site?.name||''} · ${monthStr}`;
   document.getElementById('monthly-bar-title').textContent=`Category Breakdown — ${monthStr} vs ${priorStr}`;
   document.getElementById('monthly-tbl-title').textContent=`Incident Detail — ${monthStr} vs ${priorStr}`;
 
@@ -7290,6 +7570,9 @@ async function fetchSiteFromScript(siteId) {
     site.permitData    = d.permits       || [];
     site.keysData      = d.keys          || [];
     site.injuryData    = d.workplaceInjuries || [];
+    site.lostPropertyData = d.lostProperty   || [];
+    site.bwcData          = d.bodyWornCamera || [];
+    site.commsLog         = d.commsLog       || [];
     site.lastLoaded = new Date().toISOString();
     // Pull synced site config (e.g. Wufoo Form ID) so it follows the data to any computer
     if (d.siteConfig?.wufooFormId && !site.wufooFormId) {
@@ -7308,6 +7591,7 @@ async function fetchSiteFromScript(siteId) {
     saveSiteIsolations(siteId, site.isolationData);
     saveSitePermits(siteId, site.permitData);
     saveSiteKeys(siteId, site.keysData);
+    saveSiteBwc(siteId, site.bwcData);
     saveSitesMeta(sites);
     renderOverview();
     if (document.getElementById('panel-ytd')?.classList.contains('active')) renderYTD();
@@ -8148,6 +8432,9 @@ async function reloadSite(id) {
     const permits       = Array.isArray(raw) ? []   : (Array.isArray(raw.permits) ? raw.permits : []);
     const keys          = Array.isArray(raw) ? []   : (Array.isArray(raw.keys) ? raw.keys : []);
     const injuries       = Array.isArray(raw) ? []   : (Array.isArray(raw.workplaceInjuries) ? raw.workplaceInjuries : []);
+    const lostProp      = Array.isArray(raw) ? []   : (Array.isArray(raw.lostProperty) ? raw.lostProperty : []);
+    const bwcRecs       = Array.isArray(raw) ? []   : (Array.isArray(raw.bodyWornCamera) ? raw.bodyWornCamera : []);
+    const commsRecs     = Array.isArray(raw) ? []   : (Array.isArray(raw.commsLog) ? raw.commsLog : []);
     const compTable     = (!Array.isArray(raw) && raw.comparisonTable) ? raw.comparisonTable : null;
     const summaries     = (!Array.isArray(raw) && Array.isArray(raw.monthlySummaries)) ? raw.monthlySummaries : [];
     const emergencyData = (!Array.isArray(raw) && raw.emergencyIncidents) ? raw.emergencyIncidents : null;
@@ -8160,6 +8447,10 @@ async function reloadSite(id) {
       site.permitData       = permits;
       site.keysData         = keys;
       site.injuryData       = injuries;
+      site.lostPropertyData = lostProp;
+      site.bwcData          = bwcRecs;
+      site.commsLog         = commsRecs;
+      saveSiteBwc(id, bwcRecs);
       site.comparisonTable  = compTable;
       site.monthlySummaries = summaries;
       site.emergencyData    = emergencyData;
@@ -10287,6 +10578,7 @@ async function saveBackToFile(id) {
     };
 
     return {
+      ...filePayload,   // keep BWC / lost property / comms / config the manager doesn't edit
       incidents:           merge(filePayload.incidents,           site.data    || []),
       ppeInspections:      merge(filePayload.ppeInspections,      site.ppeData || []),
       actsAgainstSecurity: merge(filePayload.actsAgainstSecurity, site.aasData || []),
@@ -10559,6 +10851,7 @@ async function runWufooSyncCheck() {
     });
 
     const missing = wufooEntries.filter(e => !loggedRefs.has(String(e.EntryId)));
+    window._wscState = { siteId: site.id };
 
     if (!missing.length) {
       results.innerHTML = `<div style="text-align:center;padding:50px 20px;color:#5DCAA5;">
@@ -10569,7 +10862,7 @@ async function runWufooSyncCheck() {
     }
 
     let html = `<div style="background:rgba(216,90,48,0.08);border:1px solid rgba(216,90,48,0.25);border-radius:8px;padding:14px 18px;margin-bottom:14px;">
-      <div style="font-weight:700;color:#d85a30;font-size:14px;">&#9888; ${missing.length} report${missing.length!==1?'s':''} found in Wufoo but not logged in the Manager</div>
+      <div style="font-weight:700;color:#d85a30;font-size:14px;">&#9888; <span id="wsc-missing-count">${missing.length} report${missing.length!==1?'s':''} found in Wufoo but not logged in the Manager</span></div>
       <div style="font-size:12px;color:var(--dk-text3);margin-top:4px;">Out of ${wufooEntries.length} Wufoo report${wufooEntries.length!==1?'s':''} checked for this date range. Click any row to view the full Wufoo report.</div>
     </div>
     <table style="width:100%;border-collapse:collapse;font-size:13px;">
@@ -10585,7 +10878,7 @@ async function runWufooSyncCheck() {
       const bg = i%2===0 ? 'background:var(--dk-bg2);' : '';
       const [y,m,d] = (e.Date||'').split('-');
       const dDisp = d ? `${d}/${m}/${y}` : e.Date;
-      html += `<tr style="${bg}border-bottom:1px solid var(--dk-border);">
+      html += `<tr data-wsc-entry="${e.EntryId}" style="${bg}border-bottom:1px solid var(--dk-border);">
         <td style="padding:8px 12px;color:#d85a30;font-weight:700;cursor:pointer;" onclick="openWufooReport('${site.code}','${e.EntryId}','${site.wufooFormId}')">#${e.EntryId}</td>
         <td style="padding:8px 12px;color:var(--dk-text);cursor:pointer;" onclick="openWufooReport('${site.code}','${e.EntryId}','${site.wufooFormId}')">${dDisp}</td>
         <td style="padding:8px 12px;color:var(--dk-text);cursor:pointer;" onclick="openWufooReport('${site.code}','${e.EntryId}','${site.wufooFormId}')">${e.Officer||'—'}</td>
@@ -11550,6 +11843,7 @@ async function saveAddedIncident() {
   site.data.sort((a,b) => (a.date||'').localeCompare(b.date||''));
   logAuditEntry(siteId, 'add', record, null);
   closeAddIncidentModal();
+  refreshWufooSyncList();
   await saveBackToFile(siteId);
   renderOverview();
   buildAlerts();
@@ -13790,7 +14084,7 @@ function openAllFaultsModal() {
         : '<span style="color:#5DCAA5;font-weight:600;">📥 Returned</span>';
       const bg = i%2===0 ? 'background:var(--dk-bg2);' : '';
       const siteId_ = (sites.find(s=>s.name===siteName)||{}).id||'';
-      html += `<tr style="${bg}border-bottom:1px solid var(--dk-border);cursor:pointer;" onclick="openPPEFromModal('${r.id}','${siteId_}')">
+      html += `<tr style="${bg}border-bottom:1px solid var(--dk-border);cursor:pointer;" onclick="openFaultFromModal('${r.id}','${siteId_}')">
         <td style="padding:8px 10px;white-space:nowrap;color:var(--dk-text);">${dateStr||'—'}</td>
         <td style="padding:8px 10px;color:var(--dk-text);">${r.operator||'—'}</td>
         <td style="padding:8px 10px;color:var(--dk-text);">${equip}</td>
@@ -14573,7 +14867,7 @@ let adminView = 'sites';
 
 function switchAdminTab(tab) {
   adminView = tab;
-  ['sites','historical','audit','backups'].forEach(t => {
+  ['sites','audit','backups'].forEach(t => {
     const sub = document.getElementById('admin-sub-'+t);
     const btn = document.getElementById('admin-tab-'+t);
     if (sub) sub.style.display = t === tab ? 'block' : 'none';
@@ -14581,7 +14875,6 @@ function switchAdminTab(tab) {
       btn.style.borderColor = t === tab ? 'var(--dk-gold)' : 'var(--dk-border)';
     }
   });
-  if (tab === 'historical') initHistorical();
   if (tab === 'backups')    renderBackupsPanel();
   if (tab === 'audit')      renderAuditPanel();
 }
@@ -14594,7 +14887,7 @@ function renderReportsTab() {
 
 function switchReportTab(tab) {
   reportView = tab;
-  ['email','checkpoint','stats','paperlog'].forEach(t => {
+  ['email','checkpoint','stats','paperlog','historical'].forEach(t => {
     const sub = document.getElementById('report-sub-'+t);
     const btn = document.getElementById('report-tab-'+t);
     if (sub) sub.style.display = t === tab ? 'block' : 'none';
@@ -14603,8 +14896,9 @@ function switchReportTab(tab) {
     }
   });
   if (tab === 'paperlog')   initPaperLog();
+  if (tab === 'historical') initHistorical();
   if (tab === 'stats')      renderStatsPanel();
-  if (tab === 'email')      { populateEmailSiteSelect(); populateEmailMonths(); }
+  if (tab === 'email')      { populateEmailSiteSelect(); populateEmailMonths(); bcrInit(); }
   if (tab === 'checkpoint') loadCheckpointReport();
 }
 
@@ -14826,6 +15120,1226 @@ function resetInductionGenerator() {
 }
 
 document.addEventListener('DOMContentLoaded', function() { updateInductionFileStatus(); });
+
+
+
+// ═══════════════════════════════════════════════════════
+// ADDED FROM AMS_Manager_ReadOnly — Comms Log, BWC Log, Lost Property
+// ═══════════════════════════════════════════════════════
+// ══ COMMS LOG — READ-ONLY VIEW + MANAGER POSTING ═════════════════════════════
+async function initCommsPanel() {
+  // Populate both site dropdowns
+  const filterSel = document.getElementById('comms-site-filter');
+  const mgrSel    = document.getElementById('mgr-comms-site');
+  const current   = filterSel.value;
+  const options   = sites.map(s => `<option value="${s.id}"${s.id===current?' selected':''}>${s.name}</option>`).join('');
+  filterSel.innerHTML = '<option value="__all__">All Sites</option>' + options;
+  if (mgrSel) mgrSel.innerHTML = '<option value="">— Select site —</option>' + options;
+
+  // Show loading state while fetching fresh data
+  const list = document.getElementById('comms-panel-list');
+  if (list) list.innerHTML = '<div style="text-align:center;color:var(--dk-text3);padding:40px 0;font-size:14px;">⏳ Loading latest messages from cloud…</div>';
+
+  // Pull fresh data from cloud before rendering
+  try { await reloadAllSites(); } catch(e) { console.warn('Comms refresh failed:', e); }
+
+  renderCommsPanel();
+  updateCommsNavBadge();
+}
+
+async function postManagerComms() {
+  const siteId   = document.getElementById('mgr-comms-site').value;
+  const author   = document.getElementById('mgr-comms-author').value.trim();
+  const priority = document.getElementById('mgr-comms-priority').value;
+  const message  = document.getElementById('mgr-comms-message').value.trim();
+
+  if (!siteId)  { showToast('Select a site', 'error'); return; }
+  if (!author)  { showToast('Enter your name', 'error'); return; }
+  if (!message) { showToast('Enter a message', 'error'); return; }
+
+  const site = sites.find(s => s.id === siteId);
+  if (!site || !site.scriptUrl) { showToast('No Apps Script URL configured for this site', 'error'); return; }
+
+  const now = new Date();
+  const newMsg = {
+    id:               'comms_mgr_' + Date.now(),
+    date:             now.toLocaleDateString('en-AU'),
+    time:             now.toTimeString().slice(0,5),
+    author:           author + ' (Management)',
+    priority,
+    message,
+    acknowledgements: [],
+    createdAt:        now.toISOString(),
+    updatedAt:        now.toISOString(),
+    fromManager:      true,
+  };
+
+  // Add to local site data immediately so it shows in the panel
+  if (!site.commsLog) site.commsLog = [];
+  site.commsLog.unshift(newMsg);
+
+  const btn = document.querySelector('[onclick="postManagerComms()"]');
+  try {
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Sending…'; }
+    showToast('Sending message…', 'info');
+
+    const form = new URLSearchParams();
+    form.append('payload', JSON.stringify({
+      siteCode: site.code,
+      commsLog: [newMsg],
+      deletedIds: [],
+    }));
+
+    const resp   = await fetch(site.scriptUrl, { method: 'POST', body: form });
+    const result = await resp.json();
+    if (!result.ok) throw new Error(result.error || 'Script error');
+
+    showToast('✓ Message sent to ' + site.name, 'success');
+    document.getElementById('mgr-comms-message').value = '';
+    renderCommsPanel();
+    updateCommsNavBadge();
+  } catch(e) {
+    // Try no-cors fallback
+    try {
+      await fetch(site.scriptUrl, {
+        method:  'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body:    JSON.stringify({
+          siteCode: site.code,
+          commsLog: [newMsg],
+          deletedIds: [],
+        }),
+        mode: 'no-cors',
+      });
+      showToast('✓ Message sent (unconfirmed) to ' + site.name, 'success');
+      document.getElementById('mgr-comms-message').value = '';
+      renderCommsPanel();
+      updateCommsNavBadge();
+    } catch(e2) {
+      site.commsLog = site.commsLog.filter(m => m.id !== newMsg.id);
+      showToast('Send failed: ' + e2.message, 'error');
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '📤 Post Message to Guards'; }
+  }
+}
+
+function renderCommsPanel() {
+  const list        = document.getElementById('comms-panel-list');
+  const siteFilter  = document.getElementById('comms-site-filter').value;
+  const priFilter   = document.getElementById('comms-priority-filter').value;
+  const unreadOnly  = document.getElementById('comms-unread-only').checked;
+
+  // Only show messages sent by management OR flagged for manager attention by guards
+  const sitesToShow = siteFilter === '__all__' ? sites : sites.filter(s => s.id === siteFilter);
+  let allMsgs = [];
+  sitesToShow.forEach(s => {
+    (s.commsLog || [])
+      .filter(m => m.fromManager || m.forManager)
+      .forEach(m => allMsgs.push({ ...m, _siteName: s.name, _siteCode: s.code }));
+  });
+
+  // Filter
+  if (priFilter)   allMsgs = allMsgs.filter(m => m.priority === priFilter);
+  if (unreadOnly)  allMsgs = allMsgs.filter(m => (m.acknowledgements||[]).length === 0);
+
+  // Sort — unread first, then by date/time desc
+  allMsgs.sort((a,b) => {
+    const aUnread = (a.acknowledgements||[]).length === 0;
+    const bUnread = (b.acknowledgements||[]).length === 0;
+    if (aUnread !== bUnread) return aUnread ? -1 : 1;
+    return (b.createdAt||'').localeCompare(a.createdAt||'');
+  });
+
+  const sub = document.getElementById('comms-panel-sub');
+  if (sub) sub.textContent = `${allMsgs.length} message${allMsgs.length!==1?'s':''} sent · ${allMsgs.filter(m=>(m.acknowledgements||[]).length===0).length} not yet acknowledged`;
+
+  if (!allMsgs.length) {
+    list.innerHTML = '<div style="text-align:center;color:var(--dk-text3);padding:50px 0;font-size:15px;">No messages found</div>';
+    return;
+  }
+
+  const PRIORITY_COL = { 'Routine':'#86efac','Urgent':'#fcd34d','Action Required':'#fca5a5' };
+  const PRIORITY_BG  = { 'Routine':'rgba(34,197,94,0.08)','Urgent':'rgba(245,158,11,0.08)','Action Required':'rgba(239,68,68,0.08)' };
+  const PRIORITY_ICN = { 'Routine':'🟢','Urgent':'🟡','Action Required':'🔴' };
+
+  list.innerHTML = allMsgs.map(m => {
+    const col      = PRIORITY_COL[m.priority] || '#86efac';
+    const icn      = PRIORITY_ICN[m.priority] || '🟢';
+    const acks     = m.acknowledgements || [];
+    const isUnread = acks.length === 0;
+    const bg       = isUnread ? (PRIORITY_BG[m.priority]||'rgba(239,68,68,0.08)') : 'var(--dk-bg2)';
+    const border   = isUnread ? col : '#1e3040';
+
+    const unreadBadge = isUnread
+      ? `<span style="background:${PRIORITY_BG[m.priority]||'rgba(239,68,68,0.15)'};color:${col};border:1px solid ${col};font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;animation:commsPulse 0.8s infinite;letter-spacing:0.5px;">${icn} ${m.priority} — UNREAD</span>`
+      : `<span style="font-size:11px;color:${col};font-weight:700;">${icn} ${m.priority}</span>`;
+
+    const ackHtml = acks.length
+      ? `<div style="font-size:12px;color:var(--dk-text3);margin-top:8px;">✅ Acknowledged by: ${acks.map(a=>`<strong style="color:${col}">${a.initials}</strong>${a.response ? ` <span style="color:var(--dk-text2);font-style:italic;">"${a.response}"</span>` : ''} <span style="color:var(--dk-text3)">(${a.time})</span>`).join(' · ')}</div>`
+      : `<div style="font-size:12px;color:#fca5a5;margin-top:8px;font-weight:700;">⚠ Not yet acknowledged by any guard</div>`;
+
+    const editedHtml = m.editedAt
+      ? `<div style="font-size:11px;color:var(--dk-text3);font-style:italic;margin-bottom:4px;">Edited ${new Date(m.editedAt).toLocaleString('en-AU')}</div>`
+      : '';
+
+    const siteTag = siteFilter === '__all__'
+      ? `<span style="background:rgba(201,151,58,0.15);color:var(--dk-gold);font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:6px;">${m._siteName}</span>`
+      : '';
+    const mgrTag = m.fromManager
+      ? `<span style="background:rgba(99,102,241,0.2);color:#a5b4fc;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:6px;">📋 From Management</span>`
+      : m.forManager
+        ? `<span style="background:rgba(99,102,241,0.15);color:#a5b4fc;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;border:1px solid rgba(99,102,241,0.3);margin-left:6px;">📋 Guard → Manager</span>`
+        : '';
+
+    return `<div style="background:${bg};border:1px solid ${border};border-left:3px solid ${col};border-radius:8px;padding:16px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          ${unreadBadge}
+          ${siteTag}
+          ${mgrTag}
+        </div>
+        <div style="font-size:11px;color:var(--dk-text3);">${m.date||''} · ${m.time||''}</div>
+      </div>
+      <div style="font-size:14px;color:var(--dk-text);line-height:1.6;margin-bottom:6px;white-space:pre-wrap;">${m.message}</div>
+      ${editedHtml}
+      <div style="font-size:12px;color:var(--dk-text3);margin-bottom:10px;">— ${m.author}</div>
+      ${ackHtml}
+      <div style="margin-top:12px;">
+        <button onclick="openMgrCommsAck('${m.id}','${m._siteCode}')" style="background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.35);color:#86efac;padding:8px 18px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">✅ Acknowledge &amp; Respond</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function refreshOverview() {
+  const btn  = document.getElementById('ov-refresh-btn');
+  const icon = document.getElementById('ov-refresh-icon');
+  const status = document.getElementById('ov-sync-status');
+  if (btn) { btn.disabled = true; icon.textContent = '⏳'; }
+  if (status) status.textContent = 'Refreshing all sites…';
+  try {
+    await reloadAllSites();
+    const now = new Date().toLocaleTimeString('en-AU', {hour:'2-digit', minute:'2-digit'});
+    if (status) status.textContent = `Last refreshed: ${now}`;
+  } catch(e) {
+    if (status) status.textContent = '⚠ Refresh failed';
+  } finally {
+    if (btn) { btn.disabled = false; icon.textContent = '↺'; }
+  }
+}
+
+function updateCommsNavBadge() {
+  // Count only unread guard messages flagged for manager attention — the
+  // manager's own posts to guards (and ordinary guard-to-guard entries)
+  // never trigger the badge.
+  let unread = 0;
+  sites.forEach(s => {
+    (s.commsLog||[])
+      .filter(m => m.forManager && !m.fromManager)
+      .forEach(m => { if ((m.acknowledgements||[]).length === 0) unread++; });
+  });
+  const badge = document.getElementById('ov-comms-badge');
+  if (badge) badge.style.display = unread > 0 ? 'inline-block' : 'none';
+}
+
+
+// ── Manager Comms Acknowledge ─────────────────────────────────────────────────
+let _mgrAckId   = null;
+let _mgrAckSite = null;
+
+function openMgrCommsAck(msgId, siteCode) {
+  _mgrAckId   = msgId;
+  _mgrAckSite = siteCode;
+  document.getElementById('mgr-ack-name').value     = '';
+  document.getElementById('mgr-ack-response').value = '';
+  document.getElementById('mgr-comms-ack-modal').style.display = 'flex';
+}
+function closeMgrCommsAck() {
+  document.getElementById('mgr-comms-ack-modal').style.display = 'none';
+  _mgrAckId = null; _mgrAckSite = null;
+}
+
+async function confirmMgrCommsAck() {
+  const name     = (document.getElementById('mgr-ack-name').value || '').trim();
+  const response = (document.getElementById('mgr-ack-response').value || '').trim();
+  if (!name) { showToast('Enter your name', 'error'); return; }
+
+  const site = sites.find(s => s.code === _mgrAckSite);
+  if (!site) { closeMgrCommsAck(); return; }
+
+  const msg = (site.commsLog||[]).find(m => m.id === _mgrAckId);
+  if (!msg) { closeMgrCommsAck(); return; }
+
+  if ((msg.acknowledgements||[]).some(a => a.initials === name)) {
+    showToast('Already acknowledged by ' + name, 'error'); closeMgrCommsAck(); return;
+  }
+
+  if (!msg.acknowledgements) msg.acknowledgements = [];
+  msg.acknowledgements.push({
+    initials: name,
+    response: response || null,
+    time: new Date().toLocaleString('en-AU',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}),
+    fromManager: true,
+  });
+  msg.updatedAt = new Date().toISOString();
+
+  // Post the updated commsLog entry to the cloud
+  const btn = document.querySelector('[onclick="confirmMgrCommsAck()"]');
+  try {
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Saving…'; }
+    const form = new URLSearchParams();
+    form.append('payload', JSON.stringify({
+      siteCode: site.code,
+      commsLog: [msg],
+      deletedIds: [],
+    }));
+    const resp   = await fetch(site.scriptUrl, { method: 'POST', body: form });
+    const result = await resp.json();
+    if (!result.ok) throw new Error(result.error || 'Script error');
+    showToast('✅ Acknowledged', 'success');
+  } catch(e) {
+    // no-cors fallback
+    try {
+      await fetch(site.scriptUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ siteCode: site.code, commsLog: [msg], deletedIds: [] }),
+        mode: 'no-cors',
+      });
+      showToast('✅ Acknowledged (unconfirmed)', 'success');
+    } catch(e2) { showToast('Failed: ' + e2.message, 'error'); }
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '✅ Acknowledge'; }
+  }
+
+  closeMgrCommsAck();
+  renderCommsPanel();
+  updateCommsNavBadge();
+}
+
+
+// ═══════════════════════════════════════════════════════
+// BODY WORN CAMERA LOG — read-only reporting across all sites
+// Records come from each site's cloud/linked file under `bodyWornCamera`
+// (written by the Entry tool's BWC Log). Fields: activationDate/Time,
+// deactivationDate/Time, durationMins, guardName, guardId, location,
+// reasonCode/reasonText (7.5), announcementMade/announcementReason (7.7),
+// footageUploaded, footageFileName, footageLocation, footageStoredDate/Time,
+// linkedIncidentId.
+// ═══════════════════════════════════════════════════════
+function loadSiteBwc(id)   { try { return JSON.parse(localStorage.getItem('ams_site_bwc_'+id)||'[]'); } catch { return []; } }
+function saveSiteBwc(id,d) { try { localStorage.setItem('ams_site_bwc_'+id, JSON.stringify(d)); } catch(e) { console.warn('BWC cache save skipped (storage full):', e.message); } }
+
+function bwcEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function bwcRoDate(iso) { const [y,m,d] = (iso||'').split('-'); return d ? d+'/'+m+'/'+y : (iso||'—'); }
+function bwcRoStatus(r) { return r.footageUploaded === 'Yes' ? 'complete' : 'awaiting'; }
+function bwcRoMins(r) {
+  if (typeof r.durationMins === 'number' && r.durationMins >= 0) return r.durationMins;
+  if (!r.activationDate || !r.activationTime || !r.deactivationDate || !r.deactivationTime) return null;
+  const a = new Date(r.activationDate+'T'+r.activationTime), b = new Date(r.deactivationDate+'T'+r.deactivationTime);
+  const m = Math.round((b - a) / 60000);
+  return isNaN(m) || m < 0 ? null : m;
+}
+function bwcRoDur(mins) {
+  if (mins === null || mins === undefined || isNaN(mins)) return '—';
+  const h = Math.floor(mins/60), m = mins % 60;
+  return h ? h+' hr'+(m ? ' '+m+' min' : '') : m+' min';
+}
+function bwcAwaitingCount() {
+  return sites.reduce((n,s) => n + (s.bwcData||[]).filter(r => bwcRoStatus(r) === 'awaiting').length, 0);
+}
+
+// ── Filters ─────────────────────────────────────────────
+let _bwcQuick = 'all';
+function bwcIso(d) { return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function bwcQuickRange(q) {
+  const n = new Date();
+  let from = '', to = '';
+  if (q === 'month') { from = bwcIso(new Date(n.getFullYear(), n.getMonth(), 1)); to = bwcIso(new Date(n.getFullYear(), n.getMonth()+1, 0)); }
+  if (q === 'last')  { from = bwcIso(new Date(n.getFullYear(), n.getMonth()-1, 1)); to = bwcIso(new Date(n.getFullYear(), n.getMonth(), 0)); }
+  if (q === '12m')   { const f = new Date(n); f.setFullYear(f.getFullYear()-1); f.setDate(f.getDate()+1); from = bwcIso(f); to = bwcIso(n); }
+  document.getElementById('bwc-flt-from').value = from;
+  document.getElementById('bwc-flt-to').value = to;
+  _bwcQuick = q;
+  bwcMarkQuick();
+  renderAllBwc();
+}
+function bwcClearQuick() { _bwcQuick = ''; bwcMarkQuick(); }
+function bwcMarkQuick() {
+  document.querySelectorAll('.bwc-quick').forEach(b => b.classList.toggle('bwc-quick-on', b.dataset.q === _bwcQuick));
+}
+function bwcFiltered() {
+  const siteId = document.getElementById('bwc-flt-site').value;
+  const from   = document.getElementById('bwc-flt-from').value;
+  const to     = document.getElementById('bwc-flt-to').value;
+  const status = document.getElementById('bwc-flt-status').value;
+  const q      = (document.getElementById('bwc-flt-search').value || '').toLowerCase().trim();
+  return sites
+    .filter(s => !siteId || s.id === siteId)
+    .flatMap(s => (s.bwcData||[]).map(r => ({ ...r, _siteId: s.id, _siteName: s.name })))
+    .filter(r => {
+      const d = r.activationDate || r.date || '';
+      if (from && d < from) return false;
+      if (to && d > to) return false;
+      if (status && bwcRoStatus(r) !== status) return false;
+      if (q && ![r.guardName, r.guardId, r.location, r.footageFileName, r.footageLocation, r.reasonCode, r._siteName]
+                 .some(v => String(v||'').toLowerCase().includes(q))) return false;
+      return true;
+    })
+    .sort((a,b) => ((b.activationDate||'')+(b.activationTime||'')).localeCompare((a.activationDate||'')+(a.activationTime||'')));
+}
+function bwcStats(recs) {
+  const durs = recs.map(bwcRoMins).filter(m => m !== null);
+  const total = durs.reduce((a,b) => a+b, 0);
+  const announced = recs.filter(r => r.announcementMade === 'Yes').length;
+  const answered  = recs.filter(r => r.announcementMade === 'Yes' || r.announcementMade === 'No').length;
+  const reason = code => recs.filter(r => r.reasonCode === code).length;
+  return {
+    count: recs.length,
+    awaiting: recs.filter(r => bwcRoStatus(r) === 'awaiting').length,
+    total, avg: durs.length ? Math.round(total / durs.length) : null,
+    announced, answered,
+    pct: answered ? Math.round(announced / answered * 100) : null,
+    a: reason('7.5(a)'), b: reason('7.5(b)'), c: reason('7.5(c)'),
+  };
+}
+function bwcPeriodLabel() {
+  const from = document.getElementById('bwc-flt-from').value, to = document.getElementById('bwc-flt-to').value;
+  if (!from && !to) return 'All dates';
+  return (from ? bwcRoDate(from) : 'Start') + ' – ' + (to ? bwcRoDate(to) : 'Today');
+}
+
+// ── Modal ───────────────────────────────────────────────
+function openAllBwcModal() {
+  const sel = document.getElementById('bwc-flt-site');
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">All Sites</option>' + sites.map(s => '<option value="'+bwcEsc(s.id)+'">'+bwcEsc(s.name)+'</option>').join('');
+  if (prev && sites.some(s => s.id === prev)) sel.value = prev;
+  bwcMarkQuick();
+  renderAllBwc();
+  document.getElementById('all-bwc-modal').style.display = 'flex';
+}
+function closeAllBwcModal() { document.getElementById('all-bwc-modal').style.display = 'none'; }
+
+function renderAllBwc() {
+  const recs = bwcFiltered();
+  const st = bwcStats(recs);
+  document.getElementById('all-bwc-sub').textContent =
+    bwcPeriodLabel() + ' · ' + st.count + ' activation' + (st.count!==1?'s':'') + ' · ' + st.awaiting + ' awaiting uploading of footage';
+
+  const card = (lbl, val, sub, col) =>
+    '<div class="bwc-sum-card"><div class="bwc-sum-lbl">'+lbl+'</div><div class="bwc-sum-val" style="color:'+(col||'var(--dk-text)')+';">'+val+'</div>'+(sub?'<div class="bwc-sum-sub">'+sub+'</div>':'')+'</div>';
+  document.getElementById('all-bwc-summary').innerHTML =
+      card('Activations', st.count)
+    + card('Awaiting Upload', st.awaiting, 'footage not yet recorded', st.awaiting ? '#dc2626' : '')
+    + card('Total Time Recorded', bwcRoDur(st.total), 'avg ' + bwcRoDur(st.avg) + ' per activation')
+    + card('Announced (7.7)', st.pct === null ? '—' : st.pct + '%', st.announced + ' of ' + st.answered + ' activations')
+    + card('Reason (7.5)', '(a) ' + st.a + ' · (b) ' + st.b + ' · (c) ' + st.c, 'incident · protect interests · serious threat');
+
+  const body = document.getElementById('all-bwc-body');
+  if (!recs.length) {
+    const any = sites.some(s => (s.bwcData||[]).length);
+    body.innerHTML = '<div style="text-align:center;padding:40px;color:var(--dk-text3);">'
+      + (any ? 'No BWC records match these filters.' : 'No BWC records yet. They appear here once guards log activations in the Entry tool and the site syncs.') + '</div>';
+    return;
+  }
+  const bySite = {};
+  recs.forEach(r => { (bySite[r._siteName] = bySite[r._siteName] || []).push(r); });
+  const th = t => '<th style="padding:7px 10px;text-align:left;color:var(--dk-text2);font-weight:600;white-space:nowrap;">'+t+'</th>';
+  let html = '';
+  Object.entries(bySite).forEach(([siteName, list]) => {
+    const s = bwcStats(list);
+    html += '<div style="margin-bottom:24px;">'
+      + '<div style="font-size:13px;font-weight:700;color:#dc2626;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--dk-border);">'
+      + bwcEsc(siteName) + ' — ' + list.length + ' activation' + (list.length!==1?'s':'') + ' · ' + bwcRoDur(s.total) + ' recorded' + (s.awaiting ? ' · ' + s.awaiting + ' awaiting upload' : '')
+      + '</div><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12px;">'
+      + '<thead><tr style="background:var(--dk-bg);">' + th('Activated') + th('Deactivated') + th('On For') + th('Guard') + th('Location') + th('Reason') + th('Announced') + th('Footage') + th('Status') + '</tr></thead><tbody>';
+    list.forEach((r, i) => {
+      const awaiting = bwcRoStatus(r) === 'awaiting';
+      const statusHtml = awaiting
+        ? '<span style="color:#d97706;font-weight:700;white-space:nowrap;">⚠ Awaiting Upload</span>'
+        : '<span style="color:#16a34a;font-weight:700;white-space:nowrap;">✓ Uploaded</span>';
+      const ann = r.announcementMade === 'No'
+        ? '<span style="color:#dc2626;font-weight:700;" title="'+bwcEsc(r.announcementReason||'')+'">No</span>'
+        : '<span style="color:var(--dk-text);">' + bwcEsc(r.announcementMade || '—') + '</span>';
+      html += '<tr onclick="openBwcDetail(\''+bwcEsc(r._siteId)+'\',\''+bwcEsc(r.id)+'\')" title="Click to view full details" style="cursor:pointer;'+(i%2===0?'background:var(--dk-bg2);':'')+'border-bottom:1px solid var(--dk-border);">'
+        + '<td style="padding:8px 10px;color:var(--dk-text);white-space:nowrap;">'+bwcRoDate(r.activationDate)+' '+bwcEsc(r.activationTime||'')+'</td>'
+        + '<td style="padding:8px 10px;color:var(--dk-text2);white-space:nowrap;">'+(r.deactivationDate ? bwcRoDate(r.deactivationDate)+' '+bwcEsc(r.deactivationTime||'') : '—')+'</td>'
+        + '<td style="padding:8px 10px;color:var(--dk-text);font-weight:700;white-space:nowrap;">'+bwcRoDur(bwcRoMins(r))+'</td>'
+        + '<td style="padding:8px 10px;color:var(--dk-text);">'+bwcEsc(r.guardName||'—')+(r.guardId?'<div style="font-size:10px;color:var(--dk-text3);">ID '+bwcEsc(r.guardId)+'</div>':'')+'</td>'
+        + '<td style="padding:8px 10px;color:var(--dk-text2);">'+bwcEsc(r.location||'—')+'</td>'
+        + '<td style="padding:8px 10px;color:var(--dk-text2);white-space:nowrap;">'+bwcEsc(r.reasonCode||'—')+'</td>'
+        + '<td style="padding:8px 10px;">'+ann+'</td>'
+        + '<td style="padding:8px 10px;color:var(--dk-text2);">'+(r.footageUploaded==='Yes' ? bwcEsc(r.footageFileName||'')+'<div style="font-size:10px;color:var(--dk-text3);">'+bwcEsc(r.footageLocation||'')+'</div>' : '—')+'</td>'
+        + '<td style="padding:8px 10px;">'+statusHtml+'</td></tr>';
+    });
+    html += '</tbody></table></div></div>';
+  });
+  body.innerHTML = html;
+}
+
+// ── Detail ──────────────────────────────────────────────
+function bwcFindRecord(siteId, id) {
+  const s = sites.find(x => x.id === siteId);
+  const r = s && (s.bwcData||[]).find(x => x.id === id);
+  return r ? { site: s, r } : null;
+}
+function bwcFieldsHtml(r, site) {
+  const fld = (label, val, full) => (val === undefined || val === null || val === '') ? '' :
+    '<div style="margin-bottom:10px;'+(full?'grid-column:1/-1;':'')+'"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--dk-text3);margin-bottom:2px;">'+label+'</div><div style="font-size:13px;color:var(--dk-text);line-height:1.5;">'+val+'</div></div>';
+  const awaiting = bwcRoStatus(r) === 'awaiting';
+  let linked = '';
+  if (r.linkedIncidentId) {
+    const inc = (site.data||[]).find(x => x.id === r.linkedIncidentId);
+    linked = inc ? bwcEsc((inc.type||'Incident') + ' · ' + bwcRoDate(inc.date) + ' ' + (inc.time||'') + (inc.ref ? ' · ' + inc.ref : '')) : 'Linked incident (not found in this site\'s data)';
+  }
+  const box = inner => '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;padding:14px;background:var(--dk-bg2);border-radius:8px;">'+inner+'</div>';
+  const hdr = t => '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#dc2626;margin:4px 0 8px;">'+t+'</div>';
+  return hdr('Activation')
+    + box(fld('Site', bwcEsc(site.name))
+      + fld('Status', awaiting ? '<span style="color:#d97706;font-weight:800;">⚠ AWAITING UPLOADING OF FOOTAGE</span>' : '<span style="color:#16a34a;font-weight:800;">✓ FOOTAGE UPLOADED</span>')
+      + fld('Activation (ACST/ACDT)', bwcRoDate(r.activationDate)+' '+bwcEsc(r.activationTime||''))
+      + fld('Deactivation (ACST/ACDT)', r.deactivationDate ? bwcRoDate(r.deactivationDate)+' '+bwcEsc(r.deactivationTime||'') : '—')
+      + fld('BWC On For', bwcRoDur(bwcRoMins(r)))
+      + fld('Guard', bwcEsc(r.guardName||'—') + (r.guardId ? ' — ID ' + bwcEsc(r.guardId) : ''))
+      + fld('Location', bwcEsc(r.location||'—'), true)
+      + fld('Reason (7.5)', bwcEsc(r.reasonText || r.reasonCode || '—'), true)
+      + fld('Announcement Made (7.7)', bwcEsc(r.announcementMade||'—'))
+      + (r.announcementMade === 'No' ? fld('Why Not Announced', bwcEsc(r.announcementReason||'—'), true) : '')
+      + (linked ? fld('Linked Incident', linked, true) : ''))
+    + hdr('Footage')
+    + box(r.footageUploaded === 'Yes'
+        ? fld('File Name', bwcEsc(r.footageFileName)) + fld('Storage Location', bwcEsc(r.footageLocation))
+          + fld('Date / Time Uploaded', bwcRoDate(r.footageStoredDate)+' '+bwcEsc(r.footageStoredTime||''))
+        : fld('Footage', '<span style="color:#d97706;font-weight:700;">Not yet uploaded</span>', true));
+}
+function openBwcDetail(siteId, id) {
+  const f = bwcFindRecord(siteId, id);
+  if (!f) return;
+  const { site, r } = f;
+  document.getElementById('bwc-det-title').textContent = 'BWC Activation — ' + (r.guardName || '');
+  document.getElementById('bwc-det-sub').textContent = site.name + ' · ' + bwcRoDate(r.activationDate) + ' ' + (r.activationTime||'');
+  document.getElementById('bwc-det-body').innerHTML = bwcFieldsHtml(r, site);
+  document.getElementById('bwc-det-print-btn').onclick = () => printBwcRecord(siteId, id);
+  document.getElementById('bwc-detail-overlay').style.display = 'flex';
+}
+function closeBwcDetail() { document.getElementById('bwc-detail-overlay').style.display = 'none'; }
+
+// ── Print / PDF ─────────────────────────────────────────
+function bwcPrintWindow(title, sub, bodyHtml, landscape) {
+  const genDate = new Date().toLocaleDateString('en-AU', { day:'numeric', month:'long', year:'numeric' });
+  const css = [
+    '*{box-sizing:border-box;}',
+    'body{font-family:Arial,sans-serif;background:#fff;color:#1a1a1a;margin:0;padding:0 10mm 10mm;font-size:12px;}',
+    '.ams-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0a1628;padding:10mm 0 14px;margin-bottom:16px;gap:16px;}',
+    '.ams-hdr-left{display:flex;align-items:center;gap:14px;}',
+    '.ams-hdr-left img{height:54px;width:auto;}',
+    '.ams-hdr h1{font-size:22px;color:#0a1628;margin:0;}',
+    '.ams-hdr p{font-size:14px;color:#333;margin:3px 0 0;}',
+    '.ams-hdr-right{text-align:right;font-size:12px;color:#333;white-space:nowrap;}',
+    '.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px;}',
+    '.sum div{background:#f4f7fc;border:1px solid #d8e2f0;border-radius:6px;padding:8px 10px;}',
+    '.sum b{display:block;font-size:9px;text-transform:uppercase;letter-spacing:0.06em;color:#333;margin-bottom:3px;}',
+    '.sum span{font-size:15px;font-weight:800;color:#0a1628;}',
+    '.sum i{display:block;font-style:normal;font-size:10px;color:#444;margin-top:2px;}',
+    'h2{font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:#7f1d1d;border-bottom:2px solid #ef4444;padding-bottom:4px;margin:18px 0 8px;}',
+    'table{width:100%;border-collapse:collapse;font-size:10.5px;}',
+    'th{background:#0a1628;color:#fff;text-align:left;padding:6px 7px;font-size:9px;text-transform:uppercase;letter-spacing:0.04em;}',
+    'td{padding:6px 7px;border-bottom:1px solid #dde3eb;vertical-align:top;}',
+    'tr:nth-child(even) td{background:#f7f9fc;}',
+    '.sm{color:#444;font-size:9.5px;}',
+    '.aw{color:#b45309;font-weight:700;}.ok{color:#15803d;font-weight:700;}.no{color:#b91c1c;font-weight:700;}',
+    '.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;background:#f4f7fc;border:1px solid #d8e2f0;border-radius:6px;padding:12px 14px;margin-bottom:12px;}',
+    '.grid .full{grid-column:1/-1;}',
+    '.grid label{display:block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#333;}',
+    '.grid span{font-size:13px;color:#1a1a1a;}',
+    '.foot{text-align:center;font-size:10px;color:#444;margin-top:20px;padding-top:10px;border-top:1px solid #ddd;}',
+    '.print-btn{background:#0a1628;color:#fff;border:none;padding:11px 28px;border-radius:6px;cursor:pointer;font-size:15px;font-weight:700;margin-top:24px;}',
+    '@media print{.print-btn{display:none;}@page{size:A4 '+(landscape?'landscape':'portrait')+';margin:8mm;}th,td,.sum div,.grid{-webkit-print-color-adjust:exact;print-color-adjust:exact;}tr{page-break-inside:avoid;}}'
+  ].join('\n');
+  const win = window.open('', '_blank', 'width=1150,height=900');
+  if (!win) { showToast('Pop-up blocked — allow pop-ups to print', 'error'); return; }
+  win.document.open();
+  win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>AMS Security - '+bwcEsc(title)+'</title><style>'+css+'</style></head><body>'
+    + '<div class="ams-hdr"><div class="ams-hdr-left"><img src="data:image/png;base64,' + AMS_LOGO_B64 + '" alt="AMS Security logo">'
+    + '<div><h1>AMS SECURITY</h1><p>' + bwcEsc(title) + ' &mdash; ' + bwcEsc(sub) + '</p></div></div>'
+    + '<div class="ams-hdr-right">Generated ' + genDate + '<br>Times: ACST / ACDT</div></div>'
+    + bodyHtml
+    + '<div class="foot">AMS Security — Body Worn Camera Log · Confidential</div>'
+    + '<button class="print-btn" onclick="window.print()">Print / Save as PDF</button>'
+    + '</body></html>');
+  win.document.close();
+}
+
+function printBwcReport() {
+  const recs = bwcFiltered();
+  const st = bwcStats(recs);
+  const siteSel = document.getElementById('bwc-flt-site');
+  const siteLabel = siteSel.value ? siteSel.options[siteSel.selectedIndex].text : 'All Sites';
+  const statusSel = document.getElementById('bwc-flt-status');
+  const sub = siteLabel + ' · ' + bwcPeriodLabel() + (statusSel.value ? ' · ' + statusSel.options[statusSel.selectedIndex].text : '');
+
+  let html = '<div class="sum">'
+    + '<div><b>Activations</b><span>'+st.count+'</span></div>'
+    + '<div><b>Awaiting Upload</b><span>'+st.awaiting+'</span><i>footage not yet recorded</i></div>'
+    + '<div><b>Total Time Recorded</b><span>'+bwcRoDur(st.total)+'</span><i>avg '+bwcRoDur(st.avg)+'</i></div>'
+    + '<div><b>Announced (7.7)</b><span>'+(st.pct===null?'—':st.pct+'%')+'</span><i>'+st.announced+' of '+st.answered+'</i></div>'
+    + '<div><b>Reason (7.5)</b><span>(a) '+st.a+' · (b) '+st.b+' · (c) '+st.c+'</span></div>'
+    + '</div>';
+  if (!recs.length) html += '<p style="text-align:center;color:#444;padding:30px;">No BWC records for this selection.</p>';
+  const bySite = {};
+  recs.forEach(r => { (bySite[r._siteName] = bySite[r._siteName] || []).push(r); });
+  Object.entries(bySite).forEach(([name, list]) => {
+    const s = bwcStats(list);
+    html += '<h2>' + bwcEsc(name) + ' — ' + list.length + ' activation' + (list.length!==1?'s':'') + ' · ' + bwcRoDur(s.total) + ' recorded</h2>'
+      + '<table><thead><tr><th>Activated</th><th>Deactivated</th><th>On For</th><th>Guard / ID</th><th>Location</th><th>Reason (7.5)</th><th>Announced (7.7)</th><th>Footage File / Location</th><th>Uploaded</th><th>Status</th></tr></thead><tbody>'
+      + list.slice().reverse().map(r =>
+          '<tr><td>'+bwcRoDate(r.activationDate)+'<br><span class="sm">'+bwcEsc(r.activationTime||'')+'</span></td>'
+        + '<td>'+(r.deactivationDate ? bwcRoDate(r.deactivationDate)+'<br><span class="sm">'+bwcEsc(r.deactivationTime||'')+'</span>' : '—')+'</td>'
+        + '<td><b>'+bwcRoDur(bwcRoMins(r))+'</b></td>'
+        + '<td>'+bwcEsc(r.guardName||'—')+'<br><span class="sm">ID '+bwcEsc(r.guardId||'—')+'</span></td>'
+        + '<td>'+bwcEsc(r.location||'—')+'</td>'
+        + '<td>'+bwcEsc(r.reasonCode||'—')+'</td>'
+        + '<td>'+(r.announcementMade==='No' ? '<span class="no">No</span><br><span class="sm">'+bwcEsc(r.announcementReason||'')+'</span>' : bwcEsc(r.announcementMade||'—'))+'</td>'
+        + '<td>'+(r.footageUploaded==='Yes' ? bwcEsc(r.footageFileName||'')+'<br><span class="sm">'+bwcEsc(r.footageLocation||'')+'</span>' : '—')+'</td>'
+        + '<td>'+(r.footageUploaded==='Yes' ? bwcRoDate(r.footageStoredDate)+'<br><span class="sm">'+bwcEsc(r.footageStoredTime||'')+'</span>' : '—')+'</td>'
+        + '<td>'+(bwcRoStatus(r)==='awaiting' ? '<span class="aw">Awaiting Upload</span>' : '<span class="ok">Uploaded</span>')+'</td></tr>'
+        ).join('')
+      + '</tbody></table>';
+  });
+  bwcPrintWindow('Body Worn Camera Log', sub, html, true);
+}
+
+function printBwcRecord(siteId, id) {
+  const f = bwcFindRecord(siteId, id);
+  if (!f) return;
+  const { site, r } = f;
+  const g = (label, val, full) => '<div'+(full?' class="full"':'')+'><label>'+label+'</label><span>'+(val||'—')+'</span></div>';
+  let linked = '';
+  if (r.linkedIncidentId) {
+    const inc = (site.data||[]).find(x => x.id === r.linkedIncidentId);
+    if (inc) linked = bwcEsc((inc.type||'Incident') + ' · ' + bwcRoDate(inc.date) + ' ' + (inc.time||'') + (inc.ref ? ' · ' + inc.ref : ''));
+  }
+  const html = '<h2>Activation</h2><div class="grid">'
+      + g('Site', bwcEsc(site.name))
+      + g('Status', bwcRoStatus(r)==='awaiting' ? '<span class="aw">Awaiting Uploading of Footage</span>' : '<span class="ok">Footage Uploaded</span>')
+      + g('Activation', bwcRoDate(r.activationDate)+' '+bwcEsc(r.activationTime||''))
+      + g('Deactivation', r.deactivationDate ? bwcRoDate(r.deactivationDate)+' '+bwcEsc(r.deactivationTime||'') : '')
+      + g('BWC On For', bwcRoDur(bwcRoMins(r)))
+      + g('Guard', bwcEsc(r.guardName||'') + (r.guardId ? ' — ID ' + bwcEsc(r.guardId) : ''))
+      + g('Location', bwcEsc(r.location), true)
+      + g('Reason (7.5)', bwcEsc(r.reasonText || r.reasonCode), true)
+      + g('Announcement Made (7.7)', bwcEsc(r.announcementMade))
+      + (r.announcementMade === 'No' ? g('Why Not Announced', bwcEsc(r.announcementReason), true) : '')
+      + (linked ? g('Linked Incident', linked, true) : '')
+    + '</div><h2>Footage</h2><div class="grid">'
+      + (r.footageUploaded === 'Yes'
+          ? g('File Name', bwcEsc(r.footageFileName)) + g('Storage Location', bwcEsc(r.footageLocation))
+            + g('Date / Time Uploaded', bwcRoDate(r.footageStoredDate)+' '+bwcEsc(r.footageStoredTime||''))
+          : g('Footage', '<span class="aw">Not yet uploaded</span>', true))
+    + '</div>';
+  bwcPrintWindow('Body Worn Camera Activation', site.name + ' · ' + bwcRoDate(r.activationDate) + ' ' + (r.activationTime||''), html, false);
+}
+
+function exportBwcExcel() {
+  if (typeof XLSX === 'undefined') { showToast('Excel library not loaded — check internet connection', 'error'); return; }
+  const recs = bwcFiltered();
+  if (!recs.length) { showToast('No records to export', 'error'); return; }
+  const rows = [['Site','Activation Date','Activation Time','Deactivation Date','Deactivation Time','Minutes On','Guard','Guard ID','Location','Reason (7.5)','Reason Text','Announced (7.7)','Why Not Announced','Footage Uploaded','File Name','Storage Location','Date Uploaded','Time Uploaded','Status']];
+  recs.slice().reverse().forEach(r => rows.push([
+    r._siteName, bwcRoDate(r.activationDate), r.activationTime||'', r.deactivationDate ? bwcRoDate(r.deactivationDate) : '', r.deactivationTime||'',
+    bwcRoMins(r) === null ? '' : bwcRoMins(r), r.guardName||'', r.guardId||'', r.location||'', r.reasonCode||'', r.reasonText||'',
+    r.announcementMade||'', r.announcementReason||'', r.footageUploaded==='Yes' ? 'Yes' : 'No', r.footageFileName||'', r.footageLocation||'',
+    r.footageStoredDate ? bwcRoDate(r.footageStoredDate) : '', r.footageStoredTime||'',
+    bwcRoStatus(r)==='awaiting' ? 'Awaiting Upload' : 'Uploaded'
+  ]));
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols'] = rows[0].map((h,i) => ({ wch: [18,12,9,12,9,9,18,10,24,10,40,10,30,10,24,28,12,9,15][i] || 12 }));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'BWC Log');
+  XLSX.writeFile(wb, 'AMS_BWC_Log_'+new Date().toISOString().split('T')[0]+'.xlsx');
+}
+
+function openAllLostPropertyModal() {
+  const modal = document.getElementById('all-lostprop-modal');
+  const body  = document.getElementById('all-lostprop-body');
+  const sub   = document.getElementById('all-lostprop-sub');
+
+  const allRecords = sites.flatMap(s => (s.lostPropertyData||[]).map(r => ({...r, siteName: s.name})))
+    .sort((a,b) => {
+      const aActive = r => r.status !== 'Returned' && r.status !== 'Claimed';
+      if (aActive(a) && !aActive(b)) return -1;
+      if (!aActive(a) && aActive(b)) return 1;
+      return ((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||''));
+    });
+
+  const activeCount = allRecords.filter(r => r.status !== 'Returned' && r.status !== 'Claimed').length;
+  sub.textContent = allRecords.length + ' record' + (allRecords.length!==1?'s':'') + ' across all sites · ' + activeCount + ' unclaimed';
+
+  if (!allRecords.length) {
+    body.innerHTML = '<div style="text-align:center;padding:40px;color:var(--dk-text3);">No lost property records yet.</div>';
+    modal.style.display = 'flex';
+    return;
+  }
+
+  const bySite = {};
+  allRecords.forEach(r => { if(!bySite[r.siteName]) bySite[r.siteName]=[]; bySite[r.siteName].push(r); });
+
+  let html = '';
+  Object.entries(bySite).forEach(([siteName, records]) => {
+    const activeInSite = records.filter(r => r.status !== 'Returned' && r.status !== 'Claimed').length;
+    html += `<div style="margin-bottom:24px;">
+      <div style="font-size:13px;font-weight:700;color:#ec4899;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--dk-border);">
+        ${siteName} — ${records.length} record${records.length!==1?'s':''}${activeInSite ? ' · ' + activeInSite + ' unclaimed' : ''}
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:12px;">
+        <thead><tr style="background:var(--dk-bg);">
+          <th style="padding:7px 10px;text-align:left;color:var(--dk-text2);font-weight:600;">Date</th>
+          <th style="padding:7px 10px;text-align:left;color:var(--dk-text2);font-weight:600;">Description</th>
+          <th style="padding:7px 10px;text-align:left;color:var(--dk-text2);font-weight:600;">Found By</th>
+          <th style="padding:7px 10px;text-align:left;color:var(--dk-text2);font-weight:600;">Location</th>
+          <th style="padding:7px 10px;text-align:left;color:var(--dk-text2);font-weight:600;">Status</th>
+        </tr></thead><tbody>`;
+
+    records.forEach((r, i) => {
+      const parts   = (r.date||'').split('-');
+      const dateStr = parts[2] ? parts[2]+'/'+parts[1]+'/'+parts[0] : r.date||'—';
+      const isClaimed = r.status === 'Returned' || r.status === 'Claimed';
+      const statusHtml = isClaimed
+        ? `<span style="color:#5DCAA5;font-weight:600;">✓ ${r.status||'Claimed'}</span>`
+        : `<span style="color:#ec4899;font-weight:600;">🎒 Unclaimed</span>`;
+      const bg = i%2===0 ? 'background:var(--dk-bg2);' : '';
+      html += `<tr style="${bg}border-bottom:1px solid var(--dk-border);">
+        <td style="padding:8px 10px;color:var(--dk-text);white-space:nowrap;">${dateStr} ${r.time||''}</td>
+        <td style="padding:8px 10px;color:var(--dk-text);font-weight:600;">${r.description||r.item||'—'}</td>
+        <td style="padding:8px 10px;color:var(--dk-text2);">${r.foundBy||r.officer||'—'}</td>
+        <td style="padding:8px 10px;color:var(--dk-text2);">${r.location||'—'}</td>
+        <td style="padding:8px 10px;">${statusHtml}</td>
+      </tr>`;
+    });
+    html += '</tbody></table></div>';
+  });
+
+  body.innerHTML = html;
+  modal.style.display = 'flex';
+}
+function closeAllLostPropertyModal() { document.getElementById('all-lostprop-modal').style.display = 'none'; }
+
+
+// ══ SITE LOGS/REPORTS TILE COUNTS (layout matched to ReadOnly) ═══════════════
+function updateOverviewTiles() {
+  const dash = sites.filter(s => !s.paperLogOnly);
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const now = new Date();
+  const curMonth = MONTHS[now.getMonth()] + ' ' + now.getFullYear();
+  const last12 = [];
+  for (let i = 1; i <= 12; i++) {
+    let mi = now.getMonth() - i, yr = now.getFullYear();
+    while (mi < 0) { mi += 12; yr--; }
+    last12.push(MONTHS[mi] + ' ' + yr);
+  }
+  const count = arr => arr.filter(r => !REGISTER_LINKED_TYPES_LC.has((r.type||'').toLowerCase()))
+    .reduce((n, r) => n + 1 + (r.secondary && r.secondary !== r.type ? 1 : 0), 0);
+  let cMonth = 0, c12 = 0;
+  dash.forEach(s => {
+    const recs = getReportData(s);
+    cMonth += count(recs.filter(r => r.month === curMonth));
+    c12    += count(recs.filter(r => last12.includes(r.month)));
+  });
+  const elMonth = document.getElementById('ov-stat-this-month');
+  const el12m   = document.getElementById('ov-stat-12m');
+  if (elMonth) elMonth.textContent = cMonth;
+  if (el12m)   el12m.textContent   = c12;
+
+  const isoCount  = dash.reduce((n,s) => n + (s.isolationData||[]).filter(r=>r.status==='Isolated').length, 0);
+  const permCount = dash.reduce((n,s) => n + (s.permitData||[]).filter(r=>r.status==='Active').length, 0);
+  const keysCount = dash.reduce((n,s) => n + (s.keysData||[]).filter(r=>r.status==='Out').length, 0);
+  const lostCount = dash.reduce((n,s) => n + (s.lostPropertyData||[]).filter(r=>r.status!=='Returned'&&r.status!=='Claimed').length, 0);
+  const setTile = (countId, tileId, n, col) => {
+    const el = document.getElementById(countId), tile = document.getElementById(tileId);
+    if (el) { el.textContent = n; el.style.color = n > 0 ? col : 'var(--dk-text3)'; }
+    if (tile) tile.style.animation = n > 0 ? 'commsPulse 1.5s infinite' : '';
+  };
+  setTile('ov-isolations-count','ov-isolations-tile', isoCount,  '#f59e0b');
+  setTile('ov-permits-count',   'ov-permits-tile',    permCount, '#378add');
+  setTile('ov-keys-count',      'ov-keys-tile',       keysCount, '#8b5cf6');
+  setTile('ov-lost-count',      'ov-lost-tile',       lostCount, '#ec4899');
+  setTile('ov-bwc-count',       'ov-bwc-tile',        bwcAwaitingCount(), '#ef4444');
+
+  // Acts Against Security — total, this month, and flash while any report is unread
+  const aasAll = dash.flatMap(s => s.aasData || []);
+  const ymNow = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+  const aasMonth = aasAll.filter(r => String(r.date||'').startsWith(ymNow)).length;
+  const seenAAS = getAASSeenIds();
+  const aasNew = aasAll.filter(r => !seenAAS.has(r.id) && isRecentAAS(r)).length;
+  const aasCount = document.getElementById('ov-aas-count');
+  const aasSub   = document.getElementById('ov-aas-sub');
+  const aasBadge = document.getElementById('ov-aas-badge');
+  const aasTile  = document.getElementById('ov-aas-tile');
+  if (aasCount) aasCount.textContent = aasAll.length;
+  if (aasSub)   aasSub.textContent = aasNew ? `${aasNew} new · ${aasMonth} this month` : `${aasMonth} this month`;
+  if (aasBadge) { aasBadge.style.display = aasNew ? 'block' : 'none'; aasBadge.textContent = aasNew > 1 ? aasNew + ' NEW' : 'NEW'; }
+  if (aasTile)  aasTile.classList.toggle('aas-new', aasNew > 0);
+
+  // Equipment out / PPE / Workplace Injury tiles
+  const eqOut = dash.reduce((n,s) => n + (s.eqData||[]).filter(r => !r.timeIn).length, 0);
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt('ov-eqout-count', eqOut);
+  setTxt('ov-eqout-sub', eqOut ? 'signed out now' : 'all returned');
+  const ppeAll = dash.flatMap(s => s.ppeData || []);
+  setTxt('ov-ppe-count', ppeAll.length);
+  setTxt('ov-ppe-sub', ppeAll.filter(r => String(r.date||'').startsWith(ymNow)).length + ' this month');
+  const injAll = dash.flatMap(s => s.injuryData || []);
+  const seenInj = getInjurySeenIds();
+  const injNew = injAll.filter(r => !seenInj.has(r.id) && isRecentAAS(r)).length;
+  const injMonth = injAll.filter(r => String(r.date||'').startsWith(ymNow)).length;
+  setTxt('ov-injury-count', injAll.length);
+  setTxt('ov-injury-sub', injNew ? `${injNew} new · ${injMonth} this month` : `${injMonth} this month`);
+  const injBadge = document.getElementById('ov-injury-badge');
+  if (injBadge) { injBadge.style.display = injNew ? 'block' : 'none'; injBadge.textContent = injNew > 1 ? injNew + ' NEW' : 'NEW'; }
+  document.getElementById('ov-injury-tile')?.classList.toggle('inj-new', injNew > 0);
+
+  // Same rule the Equipment Faults list uses, so the tile and the list agree
+  const faultCount = getAllFaults().length;
+  const faultSub   = document.getElementById('ov-faults-sub');
+  const faultBadge = document.getElementById('ov-faults-badge');
+  if (faultSub)   faultSub.textContent = faultCount > 0 ? `${faultCount} active fault${faultCount!==1?'s':''}` : 'No active faults';
+  if (faultBadge) faultBadge.style.display = faultCount > 0 ? 'block' : 'none';
+
+  const status = document.getElementById('ov-sync-status');
+  if (status && sites.length) {
+    const t = new Date().toLocaleTimeString('en-AU', {hour:'2-digit', minute:'2-digit'});
+    status.textContent = `${dash.length} site${dash.length!==1?'s':''} loaded · Last refreshed: ${t}`;
+  }
+}
+
+// Equipment Faults list → open that equipment record (was opening the PPE audit)
+function openFaultFromModal(recordId, siteId) {
+  const modal = document.getElementById('all-faults-modal');
+  if (modal) modal.style.display = 'none';
+  if (siteId) activeSiteId = siteId;
+  showTab('equipment');
+  setTimeout(() => openEQDetail(recordId), 200);
+}
+
+// ══ WUFOO SYNC CHECK — drop rows from the missing list once they're logged ══
+function refreshWufooSyncList() {
+  const st = window._wscState;
+  const results = document.getElementById('wsc-results');
+  if (!st || !results) return;
+  const site = sites.find(s => s.id === st.siteId);
+  if (!site) return;
+  const logged = new Set();
+  (site.data||[]).forEach(r => { const m = String(r.ref||'').match(/\d+/); if (m) logged.add(m[0]); });
+  const rows = [...results.querySelectorAll('tr[data-wsc-entry]')];
+  if (!rows.length) return;
+  let removed = 0;
+  rows.forEach(tr => { if (logged.has(tr.dataset.wscEntry)) { tr.remove(); removed++; } });
+  if (!removed) return;
+  const left = [...results.querySelectorAll('tr[data-wsc-entry]')];
+  if (!left.length) {
+    results.innerHTML = `<div style="text-align:center;padding:50px 20px;color:#5DCAA5;">
+      <div style="font-size:32px;margin-bottom:10px;">&#10003;</div>
+      <div style="font-size:15px;font-weight:700;">All caught up</div>
+      <div style="font-size:12px;color:var(--dk-text3);margin-top:6px;">Every missing Wufoo report from this check has now been added to the log.</div></div>`;
+    return;
+  }
+  left.forEach((tr, i) => { tr.style.background = i%2===0 ? 'var(--dk-bg2)' : ''; });
+  const hdr = document.getElementById('wsc-missing-count');
+  if (hdr) hdr.textContent = `${left.length} report${left.length!==1?'s':''} found in Wufoo but not logged in the Manager`;
+}
+
+
+// ═══════════════════════════════════════════════════════
+// BURNSIDE CLIENT MONTHLY REPORT
+// Replaces the standalone AMS_Report_Builder. Incident tracking + notes +
+// WHS injuries come from the Manager's own Burnside data (same counting as
+// Monthly Stats: config categories only, primary + distinct secondary).
+// Training matrix and roster hours still come from the monthly Excel.
+// Typed sections are saved per browser in localStorage.
+// ═══════════════════════════════════════════════════════
+const BCR_DRAFT_KEY = 'ams_bcr_draft';
+const BCR_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const BCR_DEFAULTS = {
+  doc1: 'Valid until 04/06/2027', doc2: 'Valid until 30/06/2026', doc3: 'Valid until 30/06/2026', doc4: '11/07/2025',
+  legis: 'Met with Mark to discuss training and implementing procedures across all guards.\nDiscussed the Introduction of Workplace Protection Orders and how that relates to AMS Guards/Management and Burnside Management.',
+  init: 'Interviewing of new applicants, seeking suitable candidates for Burnside Village.\nWorking closely with the Security and Safety Manager to develop Burnside Site Specific Procedures.\nNFC Tags up and running. AMS producing monthly reports on hit rates (attached).\nIntroducing a process that records when Security unlocks a door for a contractor and confirms work is complete.\nIntroduction of a more streamlined online log/incident reporting and equipment sign-in/sign-out system.',
+};
+const BCR_FIELDS = ['mtg-date','mtg-time','mtg-client','mtg-ams','mtg-prep','mtg-dist','doc1','doc2','doc3','doc4','hr','whs','legis','init','kpi'];
+let _bcr = null;          // { minutes:[], training:[], hours:{}, xlsxName:'' , ...fields }
+let _bcrWired = false;
+
+function bcrEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function bcrSite() {
+  return sites.find(s => (s.code||'').toUpperCase() === 'BURNSIDE')
+      || sites.find(s => (s.name||'').toLowerCase().includes('burnside')) || null;
+}
+function bcrLoadDraft() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(BCR_DRAFT_KEY) || 'null'); } catch(e) {}
+  if (!d) d = { doc1:BCR_DEFAULTS.doc1, doc2:BCR_DEFAULTS.doc2, doc3:BCR_DEFAULTS.doc3, doc4:BCR_DEFAULTS.doc4,
+                legis:BCR_DEFAULTS.legis, init:BCR_DEFAULTS.init, minutes:null, training:[], hours:{}, xlsxName:'' };
+  return d;
+}
+function bcrSave() {
+  if (!_bcr) return;
+  BCR_FIELDS.forEach(f => { const el = document.getElementById('bcr-'+f); if (el) _bcr[f] = el.value; });
+  const na = document.getElementById('bcr-notes-all'); if (na) _bcr.notesAll = na.checked;
+  try { localStorage.setItem(BCR_DRAFT_KEY, JSON.stringify(_bcr)); } catch(e) { console.warn('Burnside report draft not saved:', e.message); }
+}
+
+function bcrInit() {
+  const card = document.getElementById('bcr-card');
+  if (!card) return;
+  _bcr = _bcr || bcrLoadDraft();
+  BCR_FIELDS.forEach(f => { const el = document.getElementById('bcr-'+f); if (el && _bcr[f] != null) el.value = _bcr[f]; });
+  const na = document.getElementById('bcr-notes-all'); if (na) na.checked = !!_bcr.notesAll;
+  if (!_bcrWired) {
+    card.addEventListener('input', bcrSave);
+    card.addEventListener('change', bcrSave);
+    _bcrWired = true;
+  }
+  const site = bcrSite();
+  document.getElementById('bcr-nosite').style.display = site ? 'none' : 'block';
+  const sel = document.getElementById('bcr-month');
+  const prevVal = sel.value;
+  const months = site ? getSortedMonths(getReportData(site)) : [];
+  // Default: last complete calendar month if it has data, else the latest month
+  const now = new Date();
+  const lm = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const lastFull = BCR_MONTHS[lm.getMonth()] + ' ' + lm.getFullYear();
+  if (!months.includes(lastFull)) months.push(lastFull);
+  const sorted = [...new Set(months)].sort((a,b) => bcrMonthIdx(a) - bcrMonthIdx(b));
+  sel.innerHTML = sorted.map(m => `<option value="${bcrEsc(m)}">${bcrEsc(m)}</option>`).join('');
+  sel.value = prevVal && sorted.includes(prevVal) ? prevVal : lastFull;
+  if (!_bcr.minutes) bcrDefaultMinutes();
+  bcrRenderMinutes();
+  bcrRenderExcelStatus();
+  bcrRenderIncidentPreview();
+}
+function bcrMonthIdx(m) { const [mn, yr] = (m||'').split(' '); return (parseInt(yr)||0) * 12 + BCR_MONTHS.indexOf(mn); }
+function bcrMonthFromIdx(i) { return BCR_MONTHS[((i % 12) + 12) % 12] + ' ' + Math.floor(i / 12); }
+function bcrMonthChanged() { bcrRenderIncidentPreview(); }
+
+// ── Meeting minutes rows ───────────────────────────────
+function bcrDefaultMinutes() {
+  const m = document.getElementById('bcr-month')?.value || '';
+  const prev = m ? bcrMonthFromIdx(bcrMonthIdx(m) - 1) : 'previous month';
+  _bcr.minutes = [
+    { item:'Reviewed previous minutes ('+prev+')', actionBy:'ALL', dueDate:'', status:'Done' },
+    { item:'', actionBy:'', dueDate:'', status:'In Progress' },
+    { item:'', actionBy:'', dueDate:'', status:'Pending' },
+  ];
+}
+function bcrRenderMinutes() {
+  const c = document.getElementById('bcr-minutes'); if (!c) return;
+  const ST = ['Done','In Progress','Pending','Ongoing','N/A'];
+  c.innerHTML = '<table class="bcr-mtg"><thead><tr><th style="width:46%">Item Discussed</th><th>Action By</th><th>Due Date</th><th>Status</th><th></th></tr></thead><tbody>'
+    + _bcr.minutes.map((r, i) => '<tr>'
+      + `<td><input class="bcr-in" value="${bcrEsc(r.item)}" oninput="_bcr.minutes[${i}].item=this.value"></td>`
+      + `<td><input class="bcr-in" value="${bcrEsc(r.actionBy)}" oninput="_bcr.minutes[${i}].actionBy=this.value"></td>`
+      + `<td><input class="bcr-in" value="${bcrEsc(r.dueDate)}" placeholder="DD/MM" oninput="_bcr.minutes[${i}].dueDate=this.value"></td>`
+      + `<td><select class="bcr-in" onchange="_bcr.minutes[${i}].status=this.value">${ST.map(s => `<option${r.status===s?' selected':''}>${s}</option>`).join('')}</select></td>`
+      + `<td><button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:13px;" onclick="_bcr.minutes.splice(${i},1);bcrRenderMinutes();bcrSave();">×</button></td>`
+      + '</tr>').join('')
+    + '</tbody></table>'
+    + '<button type="button" class="btn btn-outline" style="font-size:12px;margin-top:6px;" onclick="_bcr.minutes.push({item:\'\',actionBy:\'\',dueDate:\'\',status:\'In Progress\'});bcrRenderMinutes();bcrSave();">+ Add row</button>';
+}
+
+function bcrResetMonthly() {
+  if (!confirm('Start a new month?\n\nThis clears the meeting details and items, HR, WHS&E and KPI notes, and the Excel training/roster data. Company documents, legislation and initiatives are kept.')) return;
+  ['mtg-date','mtg-time','mtg-client','mtg-ams','mtg-dist','hr','whs','kpi'].forEach(f => { const el = document.getElementById('bcr-'+f); if (el) el.value = ''; });
+  _bcr.training = []; _bcr.hours = {}; _bcr.xlsxName = '';
+  bcrDefaultMinutes(); bcrRenderMinutes(); bcrRenderExcelStatus(); bcrSave();
+  showToast('Ready for a new month', 'success');
+}
+
+// ── Excel: Trainee Report + Timesheet only ─────────────
+function bcrFmtDate(v) {
+  if (!v) return '';
+  if (v instanceof Date) return v.toLocaleDateString('en-AU', {day:'2-digit', month:'2-digit', year:'numeric'});
+  if (typeof v === 'number') { const d = new Date(Math.round((v - 25569) * 86400000)); return d.toLocaleDateString('en-AU', {day:'2-digit', month:'2-digit', year:'numeric'}); }
+  return String(v);
+}
+function bcrLoadExcel(input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const wb = XLSX.read(e.target.result, {type:'array', cellDates:true});
+      // Training matrix — Trainee Report sheet, hidden rows / "no longer" excluded
+      const training = [];
+      const tn = wb.SheetNames.find(n => n.toLowerCase().includes('trainee'));
+      if (tn) {
+        const sh = wb.Sheets[tn];
+        const rows = XLSX.utils.sheet_to_json(sh, {header:1, defval:null, raw:true});
+        const rp = sh['!rows'] || [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i] || [], name = String(r[0]||'').trim();
+          if (!name || name.length < 2) continue;
+          if (rp[i] && rp[i].hidden) continue;
+          if (name.toLowerCase().includes('no longer') || String(r[1]||'').toLowerCase().includes('no longer')) continue;
+          training.push({ name, siteInduction: r[3] ? bcrFmtDate(r[3]) : 'Yes', licenceNo: String(r[4]||''),
+            licenceExpiry: bcrFmtDate(r[5]), firstAidExpiry: bcrFmtDate(r[6]), cprExpiry: bcrFmtDate(r[7]),
+            wwc: r[8] ? bcrFmtDate(r[8]) : 'Pending', otherQuals: String(r[12]||'') });
+        }
+      }
+      // Roster hours — Timesheet Planned VS Actual
+      const hours = {};
+      const hn = wb.SheetNames.find(n => n.toLowerCase().includes('timesheet'));
+      if (hn) {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[hn], {header:1, defval:null, raw:true});
+        let cat = null, bv = 0; const seen = {};
+        const sum = r => Math.round(r.slice(1).reduce((s,v) => s + (Number(v)||0), 0) * 100) / 100;
+        rows.forEach(r => {
+          r = r || [];
+          const lbl = String(r[0]||'').trim(), ll = lbl.toLowerCase();
+          if (ll === 'burnside village') { bv++; cat = (bv >= 2 && !seen.core) ? 'core' : null; }
+          else if ((ll.startsWith('additional hours - burnside') || ll.startsWith('additional hours – burnside')) && !seen.additional) cat = 'additional';
+          else if ((ll.startsWith('additional hours s2') || ll.startsWith('additional hours – s2')) && !seen.additionalS2) cat = 'additionalS2';
+          else if ((ll.startsWith('additional hours s3') || ll.startsWith('additional hours – s3')) && !seen.additionalS3) cat = 'additionalS3';
+          else if (lbl === 'Planned Hours' && cat) { (hours[cat] = hours[cat] || {planned:0, actual:0}).planned = sum(r); }
+          else if (lbl === 'Actual Hours' && cat) { (hours[cat] = hours[cat] || {planned:0, actual:0}).actual = sum(r); seen[cat] = true; cat = null; }
+        });
+      }
+      _bcr.training = training; _bcr.hours = hours; _bcr.xlsxName = file.name;
+      bcrSave(); bcrRenderExcelStatus();
+      showToast(`Excel read: ${training.length} staff, ${Object.keys(hours).length} roster categor${Object.keys(hours).length===1?'y':'ies'}`, 'success');
+    } catch(err) {
+      showToast('Could not read Excel: ' + err.message, 'error');
+    }
+  };
+  reader.readAsArrayBuffer(file);
+  input.value = '';
+}
+function bcrRenderExcelStatus() {
+  const el = document.getElementById('bcr-xlsx-status'); if (!el) return;
+  if (!_bcr.xlsxName) { el.innerHTML = '<span style="color:#b45309;">No Excel loaded yet — the Training Matrix and Roster Hours sections will say they weren\'t provided.</span>'; return; }
+  const hk = Object.keys(_bcr.hours||{});
+  el.innerHTML = `<span style="color:#15803d;font-weight:700;">✓ ${bcrEsc(_bcr.xlsxName)}</span> — ${(_bcr.training||[]).length} active staff in the training matrix · `
+    + (hk.length ? `roster hours for ${hk.length} categor${hk.length===1?'y':'ies'}` : '<span style="color:#b45309;">no Timesheet sheet found</span>');
+}
+
+// ── Incident data (same rules as Monthly Stats) ─────────
+function bcrIncidentModel(site, monthStr) {
+  const data = getReportData(site);
+  const code = (site.code || '').toUpperCase();
+  let secs = null;
+  try { const raw = localStorage.getItem('ams_entry_cats_' + code); if (raw) secs = JSON.parse(raw); } catch(e) {}
+  if (!secs || !Object.keys(secs).length) secs = getCatsForSite(data, site.name, code).sections;
+  const sections = Object.entries(secs)
+    .filter(([name, arr]) => name.trim().toUpperCase() !== 'OTHER' && Array.isArray(arr) && arr.length)
+    .map(([name, arr]) => ({ name, cats: [...new Set(arr.map(c => String(c).trim()).filter(Boolean))] }));
+  const cur = bcrMonthIdx(monthStr);
+  const roll = []; for (let i = 11; i >= 0; i--) roll.push(bcrMonthFromIdx(cur - i));
+  const prev = []; for (let i = 23; i >= 12; i--) prev.push(bcrMonthFromIdx(cur - i));
+  // counts[month][category] — primary type + a distinct secondary type both count
+  const counts = {};
+  data.forEach(r => {
+    const m = r.month; if (!m) return;
+    const add = c => { (counts[m] = counts[m] || {})[c] = (counts[m][c] || 0) + 1; };
+    if (r.type) add(r.type);
+    if (r.secondary && r.secondary !== r.type) add(r.secondary);
+  });
+  const get = (m, c) => (counts[m] && counts[m][c]) || 0;
+  const sumM = (ms, c) => ms.reduce((s, m) => s + get(m, c), 0);
+  return { data, sections, roll, prev, get, sumM };
+}
+function bcrNotes(model, monthStr, includeAll) {
+  return model.data
+    .filter(r => r.month === monthStr && (includeAll || String(r.ref||'').trim()))
+    .sort((a,b) => ((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||'')));
+}
+function bcrRenderIncidentPreview() {
+  const el = document.getElementById('bcr-inc-preview'); if (!el) return;
+  const site = bcrSite(); const m = document.getElementById('bcr-month')?.value;
+  if (!site || !m) { el.innerHTML = ''; return; }
+  const md = bcrIncidentModel(site, m);
+  const allCats = md.sections.flatMap(s => s.cats);
+  const tCur = allCats.reduce((s,c) => s + md.get(m, c), 0);
+  const t12  = allCats.reduce((s,c) => s + md.sumM(md.roll, c), 0);
+  const tP12 = allCats.reduce((s,c) => s + md.sumM(md.prev, c), 0);
+  const notes = bcrNotes(md, m, document.getElementById('bcr-notes-all')?.checked);
+  el.innerHTML = `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px;">`
+    + [[tCur, m], [t12, 'Rolling 12 months'], [tP12, 'Previous 12 months'], [notes.length, 'Incident notes']]
+      .map(([v,l]) => `<div style="background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:8px 14px;text-align:center;"><div style="font-size:20px;font-weight:800;">${v}</div><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);">${bcrEsc(l)}</div></div>`).join('')
+    + `</div><div style="font-size:12px;color:var(--text3);">${md.sections.map(s => bcrEsc(s.name)+' ('+s.cats.length+')').join(' · ')} — counted the same way as Monthly Stats.</div>`;
+  const inj = (site.injuryData||[]).filter(r => bcrMonthOf(r.date) === m);
+  const w = document.getElementById('bcr-whs-auto');
+  if (w) w.innerHTML = inj.length ? `<span style="color:#b45309;">${inj.length} workplace injur${inj.length===1?'y':'ies'} recorded for ${bcrEsc(m)} — listed automatically under this section in the report.</span>` : `No workplace injuries recorded for ${bcrEsc(m)}.`;
+}
+function bcrMonthOf(iso) { const p = String(iso||'').split('-'); return p.length >= 2 ? BCR_MONTHS[parseInt(p[1]) - 1] + ' ' + p[0] : ''; }
+function bcrDateDisp(iso) { const p = String(iso||'').split('-'); return p.length === 3 ? p[2]+'/'+p[1]+'/'+p[0] : (iso||''); }
+
+// ── PDF ────────────────────────────────────────────────
+function bcrGenerate() {
+  const site = bcrSite();
+  if (!site) { showToast('No Burnside site set up in this Manager', 'error'); return; }
+  bcrSave();
+  const mo = document.getElementById('bcr-month').value;
+  const d = _bcr, E = bcrEsc;
+  const md = bcrIncidentModel(site, mo);
+  const genDate = new Date().toLocaleDateString('en-AU', {month:'long', year:'numeric'});
+  const lines = t => String(t||'').split('\n').map(s => s.trim()).filter(Boolean);
+  const para = (t, dflt) => lines(t).length ? lines(t).map(l => `<p>${E(l)}</p>`).join('') : `<p>${E(dflt)}</p>`;
+  const bullets = (t) => lines(t).length ? '<ul>' + lines(t).map(l => `<li>${E(l)}</li>`).join('') + '</ul>' : '<p>Nothing to report.</p>';
+  const H1 = (n, t) => `<h1 class="h1">${n}.&nbsp; ${E(t)}</h1>`;
+
+  // 1. Minutes
+  const stCol = { 'Done':['#D9EAD3','#38761D'], 'In Progress':['#FCE5CD','#E69138'], 'Pending':['#FFF2CC','#BF8F00'] };
+  const items = (d.minutes||[]).filter(r => (r.item||'').trim());
+  const sec1 = `<table class="kv"><tr><th>Date of Meeting</th><th>Time</th></tr><tr><td><b>${E(d['mtg-date'])}</b></td><td>${E(d['mtg-time'])}</td></tr>`
+    + `<tr><th>Client Participants</th><th>AMS Participants</th></tr><tr><td>${E(d['mtg-client'])}</td><td>${E(d['mtg-ams'])}</td></tr></table>`
+    + `<table class="dt"><tr><th style="width:48%">Item Discussed</th><th class="c">Action By</th><th class="c">Due Date</th><th class="c">Status</th></tr>`
+    + (items.length ? items.map(r => { const c = stCol[r.status] || ['', '#000']; return `<tr><td>${E(r.item)}</td><td class="c"><b>${E(r.actionBy)}</b></td><td class="c">${E(r.dueDate)}</td><td class="c" style="background:${c[0]};color:${c[1]};font-weight:700;">${E(r.status)}</td></tr>`; }).join('')
+                   : '<tr><td colspan="4">No items recorded.</td></tr>')
+    + `</table><table class="kv"><tr><th>AMS Representative</th><th>Date Distributed</th></tr><tr><td>${E(d['mtg-prep'])}</td><td>${E(d['mtg-dist'])}</td></tr></table>`;
+
+  // 2. Company docs
+  const sec2 = `<table class="dt"><tr><th>Document</th><th>Status / Expiry</th></tr>`
+    + [['Public Liability Insurance', d.doc1], ['Workcover', d.doc2], ['AMS Security Licence', d.doc3], ['Emailed to Burnside Management', d.doc4]]
+      .map(([a,b]) => `<tr><td>${a}</td><td>${E(b)}</td></tr>`).join('') + '</table>';
+
+  // 4. Training
+  const tr = d.training || [];
+  const sec4 = tr.length
+    ? '<p>Current active personnel training records are listed below. A copy of the full Training Matrix has been emailed separately.</p>'
+      + '<table class="dt sm"><tr><th>Name</th><th>Site Specific Induction</th><th>Sec Licence No.</th><th>Sec Lic Expiry</th><th>CPR Expiry</th><th>First Aid Expiry</th><th>WWC</th><th>Other Quals</th></tr>'
+      + tr.map(t => `<tr><td>${E(t.name)}</td><td>${E(t.siteInduction)}</td><td>${E(t.licenceNo)}</td><td>${E(t.licenceExpiry)}</td><td>${E(t.cprExpiry)}</td><td>${E(t.firstAidExpiry)}</td><td>${E(t.wwc)}</td><td>${E(t.otherQuals)}</td></tr>`).join('')
+      + '</table><p class="note">Note: Personnel no longer at site have been excluded.</p>'
+    : '<p>Training matrix not provided for this period. A copy of the full Training Matrix has been emailed separately.</p>';
+
+  // 5. Incident tracking
+  const SEC_COL = ['#C00000', '#E69138', '#38761D', '#2E75B6', '#7030A0'];
+  const fv = v => v ? v : '—';
+  const pm = (a, b) => { const x = a - b; return x === 0 ? '—' : (x > 0 ? '+' : '') + x; };
+  const pmCol = (a, b) => a > b ? '#C00000' : (a < b ? '#1D7A2E' : '#555');
+  const mHead1 = md.roll.map(m => `<th class="c${m===mo?' cur':''}">${m.split(' ')[0].slice(0,3)}</th>`).join('');
+  const mHead2 = md.roll.map(m => `<th class="c${m===mo?' cur':''}">'${m.split(' ')[1].slice(2)}</th>`).join('');
+  let incRows = '', allCats = [];
+  md.sections.forEach((s, si) => {
+    const col = SEC_COL[si] || '#1F3864';
+    incRows += `<tr><td class="ban" colspan="${md.roll.length + 4}" style="background:${col};">${E(s.name.toUpperCase())} INCIDENTS — ROLLING 12-MONTH COMPARISON</td></tr>`;
+    s.cats.forEach((c, i) => {
+      const t12 = md.sumM(md.roll, c), p12 = md.sumM(md.prev, c);
+      incRows += `<tr class="${i%2?'alt':''}"><td class="l">${E(c)}</td>`
+        + md.roll.map(m => `<td class="c${m===mo?' curd':''}">${fv(md.get(m, c))}</td>`).join('')
+        + `<td class="c"><b>${fv(t12)}</b></td><td class="c p12">${fv(p12)}</td><td class="c" style="color:${pmCol(t12,p12)};font-weight:700;">${pm(t12,p12)}</td></tr>`;
+    });
+    const tot = m => s.cats.reduce((a, c) => a + md.get(m, c), 0);
+    const t12 = s.cats.reduce((a, c) => a + md.sumM(md.roll, c), 0), p12 = s.cats.reduce((a, c) => a + md.sumM(md.prev, c), 0);
+    incRows += `<tr class="tot" style="background:${col};"><td class="l">SECTION TOTAL</td>`
+      + md.roll.map(m => `<td class="c${m===mo?' cur':''}">${fv(tot(m))}</td>`).join('')
+      + `<td class="c">${fv(t12)}</td><td class="c">${fv(p12)}</td><td class="c">${pm(t12,p12)}</td></tr>`;
+    allCats = allCats.concat(s.cats);
+  });
+  const gTot = m => allCats.reduce((a, c) => a + md.get(m, c), 0);
+  const g12 = allCats.reduce((a, c) => a + md.sumM(md.roll, c), 0), gp12 = allCats.reduce((a, c) => a + md.sumM(md.prev, c), 0);
+  incRows += `<tr class="tot" style="background:#1F3864;"><td class="l">GRAND TOTAL</td>`
+    + md.roll.map(m => `<td class="c${m===mo?' cur':''}">${fv(gTot(m))}</td>`).join('')
+    + `<td class="c">${fv(g12)}</td><td class="c" style="background:#375E8E!important;">${fv(gp12)}</td><td class="c">${pm(g12,gp12)}</td></tr>`;
+  const incTbl = `<table class="inc"><tr><th class="l">Type of Incident</th>${mHead1}<th class="c">This 12M</th><th class="c" style="background:#375E8E;">Prev 12M</th><th class="c">+/−</th></tr>`
+    + `<tr><th class="l"></th>${mHead2}<th class="c">Total</th><th class="c" style="background:#375E8E;">Total</th><th></th></tr>${incRows}</table>`;
+  const notes = bcrNotes(md, mo, !!d.notesAll);
+  const notesTbl = `<table class="dt sm"><tr><th style="width:9%">Date</th><th style="width:10%">SIR / Ref</th><th style="width:17%">Type</th><th>Details</th><th style="width:14%">Officers</th></tr>`
+    + (notes.length ? notes.map(r => `<tr><td>${E(bcrDateDisp(r.date))}${r.time?'<br><span class="mut">'+E(r.time)+'</span>':''}</td><td>${E(r.ref||'—')}</td><td>${E(r.type)}${r.secondary?'<br><span class="mut">+ '+E(r.secondary)+'</span>':''}</td><td>${E(r.details)}</td><td>${E(r.officer)}</td></tr>`).join('')
+                    : `<tr><td colspan="5">No incidents with a SIR / Ref number recorded for ${E(mo)}.</td></tr>`)
+    + '</table>';
+  const sec5 = `<p>The table below summarises all security incidents recorded for ${E(mo)}, with the previous 11 months, the rolling 12-month total and the 12 months before that for comparison. Full incident detail has been emailed in Excel format.</p>`
+    + incTbl + `<h2 class="h2">${E(mo)} Incident Notes</h2>` + notesTbl;
+
+  // 6. WHS&E — typed notes + injuries from the Workplace Injury register
+  const inj = (site.injuryData||[]).filter(r => bcrMonthOf(r.date) === mo);
+  const sec6 = para(d.whs, inj.length ? '' : 'Nothing to report.')
+    + (inj.length ? `<p><b>Workplace injuries recorded for ${E(mo)}:</b></p><table class="dt sm"><tr><th>Date</th><th>Injured Person</th><th>Injury Type(s)</th><th>Medical Attention</th><th>Report No.</th></tr>`
+      + inj.map(r => `<tr><td>${E(bcrDateDisp(r.date))}</td><td>${E(r.injuredName||r.injuredPerson||'')}</td><td>${E((r.injuryTypes||[]).join(', '))}</td><td>${E(r.medicalAttention||'')}</td><td>${E(r.reportNo||r.ref||'')}</td></tr>`).join('') + '</table>' : '');
+
+  // 10. Roster hours
+  const h = d.hours || {};
+  const hCats = [['core','Burnside Village (Core)'], ['additional','Additional Hours – Burnside Village'], ['additionalS2','Additional Hours – S2'], ['additionalS3','Additional Hours – S3']].filter(([k]) => h[k]);
+  const vr = (p, a) => { const v = (Number(a) - Number(p)).toFixed(2); return (v > 0 ? '+' : '') + v; };
+  const tP = hCats.reduce((s,[k]) => s + (h[k].planned||0), 0), tA = hCats.reduce((s,[k]) => s + (h[k].actual||0), 0);
+  const sec10 = hCats.length
+    ? `<p>Planned versus actual hours for ${E(mo)}.</p><table class="dt"><tr><th>Category</th><th class="c">Planned Hours</th><th class="c">Actual Hours</th><th class="c">Variance</th></tr>`
+      + hCats.map(([k,l]) => `<tr><td>${l}</td><td class="c">${h[k].planned}</td><td class="c">${h[k].actual}</td><td class="c">${vr(h[k].planned, h[k].actual)}</td></tr>`).join('')
+      + `<tr class="tot" style="background:#1F3864;"><td>TOTAL</td><td class="c">${tP.toFixed(2)}</td><td class="c">${tA.toFixed(2)}</td><td class="c">${vr(tP, tA)}</td></tr></table>`
+    : '<p>Roster hours not provided for this period.</p>';
+
+  const topics = ['Meeting Minutes','Company Documentation – Public Liability, WorkCover, Security Licence','HR and Staff Movement','Training Matrix – Security Licence, First Aid, WWC','Security Incident Tracking Report','WHS Reporting','Changes in Best Practice or Legislation','Innovative Initiatives and Continual Improvement','KPI Review','Roster Hours'];
+
+  const css = `
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{font-family:Arial,sans-serif;color:#111;margin:0;padding:0 10mm 10mm;font-size:11pt;}
+@page{size:A4 portrait;margin:14mm 10mm 12mm;
+  @top-left{content:"AMS \\2013  Burnside Village Monthly Security Report  |  ${mo}";font-family:Arial;font-size:8pt;color:#555;}
+  @bottom-left{content:"Adelaide Metropolitan Security  |  Confidential";font-family:Arial;font-size:8pt;color:#555;}
+  @bottom-right{content:"Page " counter(page);font-family:Arial;font-size:8pt;color:#555;}}
+@page wide{size:A4 landscape;margin:12mm 8mm 10mm;}
+.wide{page:wide;}
+.ams-hdr{display:flex;align-items:center;gap:14px;border-bottom:3px solid #1F3864;padding:8mm 0 10px;margin-bottom:12px;}
+.ams-hdr img{height:54px;}
+.ams-hdr h1{font-size:20px;color:#1F3864;margin:0;}
+.ams-hdr p{margin:2px 0 0;font-size:12px;color:#333;}
+.cover{background:#1F3864;color:#fff;text-align:center;padding:22px 16px 16px;}
+.cover .t{font-size:26pt;font-weight:700;letter-spacing:0.5px;}
+.cover .s{font-size:14pt;color:#BDD7EE;margin-top:4px;}
+.cover2{background:#2E75B6;color:#fff;text-align:center;font-weight:700;font-size:12pt;padding:10px;margin-bottom:14px;}
+.h1{background:#1F3864;color:#fff;font-size:14pt;padding:6px 10px;margin:18px 0 10px;page-break-after:avoid;}
+.h2{color:#1F3864;font-size:12pt;border-bottom:2px solid #2E75B6;padding-bottom:3px;margin:16px 0 8px;page-break-after:avoid;}
+p{margin:4px 0 6px;line-height:1.45;} ul{margin:4px 0 8px 0;padding-left:22px;} li{margin:3px 0;line-height:1.4;}
+.note{font-style:italic;color:#555;font-size:9.5pt;}
+.mut{color:#555;font-size:8.5pt;}
+table{width:100%;border-collapse:collapse;margin:6px 0 10px;}
+tr{page-break-inside:avoid;}
+.dt th,.kv th{background:#1F3864;color:#fff;text-align:left;font-size:9pt;padding:5px 7px;border:1px solid #ccc;}
+.kv th{color:#BDD7EE;font-size:8pt;text-transform:uppercase;width:50%;}
+.dt td,.kv td{border:1px solid #ccc;padding:5px 7px;font-size:10pt;vertical-align:top;}
+.dt tr:nth-child(even) td{background:#F2F2F2;}
+.dt.sm td{font-size:8.5pt;} .dt.sm th{font-size:8pt;}
+.c{text-align:center;} .l{text-align:left;}
+.inc{font-size:7.5pt;table-layout:fixed;}
+.inc th{background:#1F3864;color:#fff;padding:3px 2px;border:1px solid #ccc;font-size:7.5pt;}
+.inc th.l{width:21%;padding-left:5px;}
+.inc th.cur{background:#BF8F00;color:#000;}
+.inc td{border:1px solid #ccc;padding:3px 2px;color:#444;}
+.inc td.l{color:#000;padding-left:5px;}
+.inc tr.alt td{background:#F0F0F0;}
+.inc td.curd{background:#FFF2CC!important;color:#000;font-weight:700;}
+.inc td.p12{background:#EAF2FF!important;}
+.inc td.ban{color:#fff;font-weight:700;font-size:8pt;padding:4px 6px;text-align:left;}
+.tot td{color:#fff!important;font-weight:700;background:inherit!important;}
+.inc tr.tot td.cur{background:#BF8F00!important;}
+.print-btn{background:#1F3864;color:#fff;border:none;padding:11px 28px;border-radius:6px;cursor:pointer;font-size:15px;font-weight:700;margin-top:20px;}
+@media print{.print-btn{display:none;}}
+`;
+  const body = `
+<div class="ams-hdr"><img src="data:image/png;base64,${AMS_LOGO_B64}" alt="AMS Security logo"><div><h1>AMS SECURITY</h1><p>Burnside Village &mdash; Monthly Security Report &mdash; ${E(mo)}</p></div></div>
+<div class="cover"><div class="t">MONTHLY SECURITY REPORT</div><div class="s">Adelaide Metropolitan Security</div></div>
+<div class="cover2">CLIENT: Burnside Village &nbsp;&nbsp;|&nbsp;&nbsp; REPORTING PERIOD: ${E(mo)}</div>
+<h2 class="h2">Topics Covered</h2><ul>${topics.map(t => `<li>${t}</li>`).join('')}</ul>
+${H1(1,'Meeting Minutes')}${sec1}
+${H1(2,'Company Documentation')}${sec2}
+${H1(3,'HR and Staff Movement')}${para(d.hr,'No HR updates for this period.')}
+${H1(4,'Training Matrix')}${sec4}
+<div class="wide">${H1(5,'Security Incident Tracking Report')}${sec5}</div>
+${H1(6,'WHS Reporting')}${sec6}
+${H1(7,'Changes in Best Practice or Legislation')}${bullets(d.legis)}
+${H1(8,'Innovative Initiatives – Continual Improvement')}${bullets(d.init)}
+${H1(9,'KPI Review')}${para(d.kpi,'Jodie to forward KPI results for the period.')}
+${H1(10,'Roster Hours – Planned vs Actual')}${sec10}
+<p style="margin-top:18px;"><b>Report prepared by: Adelaide Metropolitan Security (AMS)</b></p>
+<p><b>Date: ${E(genDate)}</b></p>
+<button class="print-btn" onclick="window.print()">Print / Save as PDF</button>`;
+
+  const win = window.open('', '_blank', 'width=1100,height=900');
+  if (!win) { showToast('Pop-up blocked — allow pop-ups to open the report', 'error'); return; }
+  win.document.open();
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Burnside Village Security Report — ${E(mo)}</title><style>${css}</style></head><body>${body}</body></html>`);
+  win.document.close();
+}
 
 </script>
 
@@ -15141,6 +16655,116 @@ document.addEventListener('DOMContentLoaded', function() { updateInductionFileSt
       <button onclick="closePOIPicker()" class="dk-btn">Close</button>
     </div>
     <div style="overflow-y:auto;padding:16px;" id="poi-picker-body"></div>
+  </div>
+</div>
+
+
+<!-- ══ Added from ReadOnly: Comms ack / Lost Property / BWC ══ -->
+<!-- Manager Comms Acknowledge modal -->
+<div id="mgr-comms-ack-modal" onclick="if(event.target.id==='mgr-comms-ack-modal')closeMgrCommsAck()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:var(--dk-bg2);border-radius:14px;width:100%;max-width:480px;border:1px solid var(--dk-border);">
+    <div style="padding:18px 22px;border-bottom:1px solid var(--dk-border);display:flex;align-items:center;justify-content:space-between;">
+      <div style="font-size:16px;font-weight:700;color:var(--dk-text);">✅ Acknowledge Message</div>
+      <button onclick="closeMgrCommsAck()" style="background:none;border:none;color:var(--dk-text3);font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <div style="padding:20px 22px;">
+      <div style="margin-bottom:14px;">
+        <label style="font-size:11px;font-weight:700;color:var(--dk-text3);text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:6px;">Your Name <span style="color:#ef4444;">*</span></label>
+        <input type="text" id="mgr-ack-name" placeholder="e.g. Centre Manager" style="width:100%;background:var(--dk-bg3);border:1px solid var(--dk-border2);color:var(--dk-text);padding:10px 14px;border-radius:8px;font-size:14px;outline:none;">
+      </div>
+      <div style="margin-bottom:18px;">
+        <label style="font-size:11px;font-weight:700;color:var(--dk-text3);text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:6px;">Response / Outcome <span style="color:var(--dk-text3);font-weight:400;">(optional)</span></label>
+        <textarea id="mgr-ack-response" placeholder="e.g. Noted — will follow up with the contractor directly." style="width:100%;background:var(--dk-bg3);border:1px solid var(--dk-border2);color:var(--dk-text);padding:10px 14px;border-radius:8px;font-size:14px;outline:none;resize:vertical;min-height:90px;line-height:1.5;"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="closeMgrCommsAck()" style="flex:1;background:var(--dk-bg3);border:1px solid var(--dk-border2);color:var(--dk-text2);padding:11px;border-radius:8px;font-size:14px;cursor:pointer;">Cancel</button>
+        <button onclick="confirmMgrCommsAck()" style="flex:2;background:rgba(34,197,94,0.2);border:1px solid rgba(34,197,94,0.4);color:#86efac;padding:11px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">✅ Acknowledge</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lost Property modal -->
+<div id="all-lostprop-modal" onclick="if(event.target===this)closeAllLostPropertyModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:var(--dk-bg2);border-radius:14px;width:100%;max-width:960px;max-height:90vh;display:flex;flex-direction:column;border:1px solid var(--dk-border);">
+    <div style="padding:18px 24px;border-bottom:1px solid var(--dk-border);display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-size:17px;font-weight:700;color:var(--dk-text);">🎒 Lost Property Register — All Sites</div>
+        <div style="font-size:12px;color:var(--dk-text3);margin-top:2px;" id="all-lostprop-sub">Loading...</div>
+      </div>
+      <button onclick="closeAllLostPropertyModal()" class="dk-btn">Close</button>
+    </div>
+    <div style="overflow-y:auto;padding:20px;" id="all-lostprop-body"></div>
+  </div>
+</div>
+
+<!-- ══ BODY WORN CAMERA LOG — ALL SITES ══ -->
+<div id="all-bwc-modal" onclick="if(event.target===this)closeAllBwcModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:var(--dk-bg2);border-radius:14px;width:100%;max-width:1100px;max-height:92vh;display:flex;flex-direction:column;border:1px solid var(--dk-border);">
+    <div style="padding:18px 24px;border-bottom:1px solid var(--dk-border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:17px;font-weight:700;color:var(--dk-text);">🎥 Body Worn Camera Log — All Sites</div>
+        <div style="font-size:12px;color:var(--dk-text3);margin-top:2px;" id="all-bwc-sub">Loading...</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button onclick="printBwcReport()" class="dk-btn bwc-red-btn">🖨 Print / PDF Report</button>
+        <button onclick="exportBwcExcel()" class="dk-btn" style="font-weight:700;">⬇ Excel</button>
+        <button onclick="closeAllBwcModal()" class="dk-btn">Close</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div style="padding:12px 24px;border-bottom:1px solid var(--dk-border);display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+      <label class="bwc-flt">Site
+        <select id="bwc-flt-site" onchange="renderAllBwc()"></select>
+      </label>
+      <label class="bwc-flt">From
+        <input type="date" id="bwc-flt-from" onchange="bwcClearQuick();renderAllBwc()">
+      </label>
+      <label class="bwc-flt">To
+        <input type="date" id="bwc-flt-to" onchange="bwcClearQuick();renderAllBwc()">
+      </label>
+      <label class="bwc-flt">Status
+        <select id="bwc-flt-status" onchange="renderAllBwc()">
+          <option value="">All</option>
+          <option value="awaiting">Awaiting Uploading of Footage</option>
+          <option value="complete">Uploaded</option>
+        </select>
+      </label>
+      <label class="bwc-flt" style="flex:1;min-width:150px;">Search
+        <input type="text" id="bwc-flt-search" placeholder="Guard, location, file name…" oninput="renderAllBwc()">
+      </label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="dk-btn bwc-quick" data-q="month" onclick="bwcQuickRange('month')">This Month</button>
+        <button class="dk-btn bwc-quick" data-q="last" onclick="bwcQuickRange('last')">Last Month</button>
+        <button class="dk-btn bwc-quick" data-q="12m" onclick="bwcQuickRange('12m')">Last 12 Months</button>
+        <button class="dk-btn bwc-quick" data-q="all" onclick="bwcQuickRange('all')">All</button>
+      </div>
+    </div>
+
+    <div style="overflow-y:auto;padding:20px 24px;">
+      <div id="all-bwc-summary" class="bwc-sum-grid"></div>
+      <div id="all-bwc-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Detail modal for a single BWC record -->
+<div id="bwc-detail-overlay" onclick="if(event.target===this)closeBwcDetail()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:99999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:var(--dk-bg3);border:1px solid var(--dk-border);border-radius:14px;width:min(700px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.7);">
+    <div style="padding:16px 20px 12px;border-bottom:1px solid var(--dk-border);display:flex;align-items:center;gap:12px;border-radius:14px 14px 0 0;">
+      <div style="width:34px;height:34px;background:#ef4444;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;">🎥</div>
+      <div>
+        <div style="font-size:16px;font-weight:700;color:var(--dk-text);" id="bwc-det-title">BWC Activation</div>
+        <div style="font-size:11px;color:var(--dk-text3);" id="bwc-det-sub"></div>
+      </div>
+      <button onclick="closeBwcDetail()" style="margin-left:auto;background:none;border:none;color:var(--dk-text3);cursor:pointer;font-size:20px;">✕</button>
+    </div>
+    <div style="padding:20px;" id="bwc-det-body"></div>
+    <div style="padding:12px 20px;border-top:1px solid var(--dk-border);display:flex;justify-content:space-between;align-items:center;background:var(--dk-bg2);border-radius:0 0 14px 14px;">
+      <button id="bwc-det-print-btn" class="dk-btn bwc-red-btn">🖨 Print / PDF</button>
+      <button onclick="closeBwcDetail()" class="dk-btn">Close</button>
+    </div>
   </div>
 </div>
 

@@ -384,6 +384,18 @@ body.light-mode .dk-empty { color:#3a4e62!important; }
 .landing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 @media(max-width:1000px){ .landing-grid{grid-template-columns:repeat(2,1fr);} }
 @media(max-width:640px){ .landing-grid{grid-template-columns:1fr;} }
+.landing-grid.landing-row1{grid-template-columns:repeat(4,1fr);margin-bottom:20px;}
+@media(max-width:1000px){ .landing-grid.landing-row1{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:640px){ .landing-grid.landing-row1{grid-template-columns:1fr;} }
+.landing-tile-gh{position:relative;border-color:rgba(56,189,248,0.45)!important;}
+.landing-tile-sv{position:relative;}
+.landing-tile-sv .gh-change{position:absolute;top:10px;right:12px;font-size:11px;color:var(--dk-text3);text-decoration:underline;cursor:pointer;}
+.landing-tile-dev{cursor:default!important;opacity:0.7;border-style:dashed!important;}
+.landing-tile-dev:hover{transform:none!important;border-color:#1e3040!important;box-shadow:none!important;}
+.landing-tile-dev:hover .landing-tile-title{color:var(--dk-text2)!important;}
+
+.landing-tile-gh .gh-change{position:absolute;top:10px;right:12px;font-size:11px;color:var(--dk-text3);text-decoration:underline;cursor:pointer;}
+.landing-tile-gh .gh-change:hover{color:var(--dk-text);}
 .landing-tile{
   background:#162230;border:1px solid #1e3040;border-radius:14px;
   padding:38px 22px;display:flex;flex-direction:column;align-items:center;gap:10px;
@@ -694,6 +706,19 @@ body .dk-btn.bwc-quick-on,body .dk-btn.bwc-red-btn{background:rgba(239,68,68,0.1
         <div class="landing-tile-title">Site Logs/Reports</div>
         <div class="landing-tile-sub">Live site data, incident logs, reports &amp; admin for every AMS site</div>
       </div>
+      <div class="landing-tile" id="mc-home-tile" onclick="showTab('mgrcomms')" style="position:relative;background:rgba(99,102,241,0.16);border-color:rgba(99,102,241,0.5);">
+        <div id="mc-home-badge" style="display:none;position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:9px;background:#ef4444;color:#fff;animation:commsPulse 0.8s infinite;">NEW</div>
+        <div class="landing-tile-icon">💬</div>
+        <div class="landing-tile-title" style="color:#c7d2fe;">Managers' Comms Log</div>
+        <div class="landing-tile-sub" id="mc-home-sub">Messages between AMS managers — post, reply and acknowledge</div>
+      </div>
+      <div class="landing-tile landing-tile-gh" onclick="openGuardhouse()" title="Opens GuardhouseHQ in a separate window">
+        <div class="landing-tile-icon">🛡️</div>
+        <div class="landing-tile-title">GuardhouseHQ</div>
+        <div class="landing-tile-sub">Log in to Guardhouse — rostering, timesheets &amp; shift reports. Opens in a separate window.</div>
+        <div class="gh-change" onclick="event.stopPropagation();setGuardhouseUrl();">Change link</div>
+      </div>
+      <!-- Row 2 -->
       <div class="landing-tile" onclick="showTab('applications')">
         <div class="landing-tile-icon">📋</div>
         <div class="landing-tile-title">Employment Applications</div>
@@ -704,12 +729,12 @@ body .dk-btn.bwc-quick-on,body .dk-btn.bwc-red-btn{background:rgba(239,68,68,0.1
         <div class="landing-tile-title">Induction</div>
         <div class="landing-tile-sub">View the guard induction or generate access codes for new staff</div>
       </div>
-      <!-- Row 2 -->
       <div class="landing-tile" onclick="showTab('employeefiles')">
         <div class="landing-tile-icon">🗄️</div>
         <div class="landing-tile-title">Employee Files</div>
         <div class="landing-tile-sub">Personnel records and documentation for AMS Security staff</div>
       </div>
+      <!-- Row 3 -->
       <div class="landing-tile" onclick="showTab('uniformstock')">
         <div class="landing-tile-icon">👕</div>
         <div class="landing-tile-title">Uniform Stock Lists</div>
@@ -720,31 +745,89 @@ body .dk-btn.bwc-quick-on,body .dk-btn.bwc-red-btn{background:rgba(239,68,68,0.1
         <div class="landing-tile-title">Key Registers</div>
         <div class="landing-tile-sub">AMS Management key register — issue, return and track keys</div>
       </div>
-      <!-- Row 3 -->
       <div class="landing-tile" onclick="showTab('siteinfo')">
         <div class="landing-tile-icon">🏢</div>
         <div class="landing-tile-title">Site Info</div>
         <div class="landing-tile-sub">Site-specific information, contacts and procedures</div>
+      </div>
+      <!-- Row 4 -->
+      <div class="landing-tile" onclick="openPolicyHub()">
+        <div class="landing-tile-icon">📜</div>
+        <div class="landing-tile-title">Policies &amp; Procedures</div>
+        <div class="landing-tile-sub">Operational Procedures, WHS, HR, Environmental &amp; Compliance — live SharePoint-hosted hub</div>
       </div>
       <div class="landing-tile" onclick="showTab('otherdocs')">
         <div class="landing-tile-icon">📂</div>
         <div class="landing-tile-title">Other Documents</div>
         <div class="landing-tile-sub">Additional AMS forms, templates and reference documents</div>
       </div>
-      <div class="landing-tile" onclick="openPolicyHub()">
-        <div class="landing-tile-icon">📜</div>
-        <div class="landing-tile-title">Policies &amp; Procedures</div>
-        <div class="landing-tile-sub">Operational Procedures, WHS, HR, Environmental &amp; Compliance — live SharePoint-hosted hub</div>
+      <div class="landing-tile landing-tile-dev" onclick="showToast('This section is under development — coming soon','info')">
+        <div class="landing-tile-icon">🚧</div>
+        <div class="landing-tile-title" style="color:var(--dk-text2);">Under Development</div>
+        <div class="landing-tile-sub">A new section is being built here — coming soon</div>
       </div>
     </div>
-    <!-- 10th tile centred below the 3x3 grid -->
-    <div style="display:flex;justify-content:center;margin-top:20px;">
-      <div class="landing-tile" onclick="showTab('accesssetup')" style="width:calc(33.333% - 14px);">
-        <div class="landing-tile-icon">⚙️</div>
-        <div class="landing-tile-title">Admin Config</div>
-        <div class="landing-tile-sub">Configure page access, URLs and data connections</div>
+  </div>
+</div>
+
+<!-- ═══ MANAGERS' COMMS LOG (shared between all AMS managers) ═══ -->
+<div class="panel dark-panel" id="panel-mgrcomms" style="background:var(--dk-bg);min-height:calc(100vh - 110px);padding:24px 32px;">
+  <style>#panel-mgrcomms textarea,#panel-mgrcomms input{font-family:inherit;}</style>
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="page-hdr" style="margin-bottom:20px;">
+      <div>
+        <div class="page-title" style="color:var(--dk-text);font-size:22px;">💬 Managers' Comms Log</div>
+        <div class="page-sub" style="color:var(--dk-text2);" id="mc-sub">Shared between AMS managers · Send to everyone or one manager · Guards cannot see these messages</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <select id="mc-priority-filter" onchange="renderMgrComms()" style="background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none;color-scheme:dark;">
+          <option value="">All Priorities</option>
+          <option value="Action Required">🔴 Action Required</option>
+          <option value="Urgent">🟡 Urgent</option>
+          <option value="Routine">🟢 Routine</option>
+        </select>
+        <label style="display:flex;align-items:center;gap:6px;color:var(--dk-text2);font-size:13px;cursor:pointer;">
+          <input type="checkbox" id="mc-unread-only" onchange="renderMgrComms()"> Unread only
+        </label>
+        <button onclick="loadMgrComms(true)" id="mc-refresh-btn" style="background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.4);color:#a5b4fc;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">↺ Refresh</button>
       </div>
     </div>
+
+    <div style="background:var(--dk-bg2);border:1px solid #1e3040;border-left:3px solid #818cf8;border-radius:10px;padding:18px;margin-bottom:22px;">
+      <div style="font-size:12px;font-weight:700;color:#a5b4fc;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px;">📤 New Message</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div>
+          <label style="font-size:11px;color:var(--dk-text3);font-weight:700;text-transform:uppercase;display:block;margin-bottom:4px;">Your Name <span style="color:#ef4444;">*</span></label>
+          <input type="text" id="mc-author" placeholder="e.g. Jeremy Canham" onchange="saveMgrCommsName()" style="width:100%;background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none;color-scheme:dark;">
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--dk-text3);font-weight:700;text-transform:uppercase;display:block;margin-bottom:4px;">Send To</label>
+          <select id="mc-to" onchange="mcToChanged()" style="width:100%;background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none;color-scheme:dark;"></select>
+          <input type="text" id="mc-to-other" placeholder="Type the manager's name" style="display:none;width:100%;margin-top:6px;background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none;color-scheme:dark;">
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--dk-text3);font-weight:700;text-transform:uppercase;display:block;margin-bottom:4px;">Priority</label>
+          <select id="mc-priority" style="width:100%;background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none;color-scheme:dark;">
+            <option value="Routine">🟢 Routine</option>
+            <option value="Urgent">🟡 Urgent</option>
+            <option value="Action Required">🔴 Action Required</option>
+          </select>
+        </div>
+      </div>
+      <textarea id="mc-message" placeholder="Enter your message for the management team…" style="width:100%;background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:10px 12px;border-radius:8px;font-size:14px;outline:none;resize:vertical;min-height:80px;line-height:1.5;margin-bottom:12px;"></textarea>
+      <div style="margin-bottom:12px;">
+        <label style="display:inline-flex;align-items:center;gap:8px;background:var(--dk-bg3);border:1px dashed #3b4a63;color:var(--dk-text2);padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;">
+          📎 Attach files
+          <input type="file" id="mc-files" multiple onchange="mcFilesChanged(this)" style="display:none;">
+        </label>
+        <span style="font-size:11px;color:var(--dk-text3);margin-left:8px;">Up to 5 files · 10 MB each</span>
+        <div id="mc-file-list" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+      <button onclick="postMgrComms()" id="mc-post-btn" style="background:rgba(99,102,241,0.2);border:1px solid rgba(99,102,241,0.55);color:#c7d2fe;padding:10px 24px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">📤 Post to Managers</button>
+    </div>
+
+    <div id="mc-status" style="display:none;margin-bottom:14px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:10px 14px;font-size:13px;color:#fca5a5;"></div>
+    <div id="mc-list"></div>
   </div>
 </div>
 
@@ -1856,8 +1939,8 @@ body .dk-btn.bwc-quick-on,body .dk-btn.bwc-red-btn{background:rgba(239,68,68,0.1
 <div class="panel main" id="panel-admin">
   <div class="page-hdr">
     <div>
-      <div class="page-title">⚙ Admin</div>
-      <div class="page-sub">Sites, audit trail and backups</div>
+      <div class="page-title" style="color:var(--dk-text);">⚙ Admin</div>
+      <div class="page-sub" style="color:var(--dk-text2);">Sites, audit trail, backups and data connections</div>
     </div>
   </div>
 
@@ -1875,6 +1958,72 @@ body .dk-btn.bwc-quick-on,body .dk-btn.bwc-red-btn{background:rgba(239,68,68,0.1
       <div style="font-size:28px;margin-bottom:8px;">💾</div>
       <div style="font-size:14px;font-weight:700;color:var(--dk-text);">Backups</div>
     </div>
+    <div id="admin-tab-access" onclick="switchAdminTab('access')" style="background:var(--dk-panel);border:1px solid var(--dk-border);border-radius:10px;padding:22px 16px;cursor:pointer;text-align:center;transition:border-color .15s;">
+      <div style="font-size:28px;margin-bottom:8px;">🔐</div>
+      <div style="font-size:14px;font-weight:700;color:var(--dk-text);">Data Connections</div>
+    </div>
+  </div>
+
+  <div id="admin-sub-access" style="display:none;">
+  <div style="background:var(--dk-bg);border-radius:12px;padding:24px 20px;">
+  <div style="max-width:760px;margin:0 auto;">
+  <div class="page-hdr" style="margin-bottom:16px;">
+    <div><div class="page-title" style="color:var(--dk-text);font-size:22px;">🔐 Data Connections</div><div class="page-sub" style="color:var(--dk-text2);max-width:560px;">Connects this dashboard to your live data sources. These addresses and codes are kept only in this browser — never saved inside the page itself — so this file is safe to host publicly.</div></div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      
+    </div>
+  </div>
+
+  <div class="access-card">
+    <div class="access-card-title">📋 Employment Applications</div>
+    <label class="access-field-lbl">Data URL (Google Apps Script)</label>
+    <input type="text" id="cfg-apps-data-url" class="access-input" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+    <label class="access-field-lbl">Manager Access Code</label>
+    <input type="text" id="cfg-apps-access-code" class="access-input" placeholder="e.g. 5010" autocomplete="off">
+  </div>
+
+  <div class="access-card">
+    <div class="access-card-title">📜 Policies &amp; Procedures</div>
+    <label class="access-field-lbl">Policy Hub URL</label>
+    <input type="text" id="cfg-policy-hub-url" class="access-input" placeholder="https://..." autocomplete="off">
+  </div>
+
+  <div class="access-card">
+    <div class="access-card-title">📊 Wufoo Report Viewer</div>
+    <label class="access-field-lbl">Wufoo Viewer URL</label>
+    <input type="text" id="cfg-wufoo-viewer-url" class="access-input" placeholder="https://..." autocomplete="off">
+  </div>
+
+  <div class="access-card">
+    <div class="access-card-title">🎓 Induction File</div>
+    <div style="font-size:13px;color:var(--dk-text2);margin-bottom:14px;line-height:1.6;">Upload <strong style="color:var(--dk-text);">AMS_Induction.html</strong> here once. It is stored in this browser so you can view it as a manager or download and email it to candidates at any time.</div>
+    <div id="ind-file-status" style="margin-bottom:14px;font-size:13px;color:var(--dk-text2);">No file loaded.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button class="dk-btn primary" onclick="document.getElementById('ind-file-input').click()">⬆️ Upload AMS_Induction.html</button>
+      <button class="dk-btn" onclick="clearInductionFile()" style="color:#d85a30;border-color:rgba(216,90,48,0.3);">🗑 Remove</button>
+    </div>
+    <input type="file" id="ind-file-input" accept=".html" style="display:none" onchange="loadInductionFile(this)">
+  </div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+    <button class="dk-btn primary" onclick="saveAccessSetup()">💾 Save</button>
+    <button class="dk-btn" onclick="exportAccessSetup()">⬇ Save as landingpage.json</button>
+    <button class="dk-btn" onclick="document.getElementById('import-access-setup-file').click()">⬆ Load landingpage.json</button>
+    <input type="file" id="import-access-setup-file" accept=".json" style="display:none" onchange="importAccessSetupFile(this.files[0]); this.value='';">
+    <button class="dk-btn" onclick="clearAccessSetup()" style="color:#d85a30;border-color:rgba(216,90,48,0.3);">🗑 Clear All</button>
+  </div>
+  <div id="access-storage-warning" style="display:none;background:rgba(216,90,48,0.1);border:1px solid rgba(216,90,48,0.35);border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:12px;color:#e8a988;line-height:1.6;">
+    ⚠ This browser couldn't permanently save these settings on this page — either because saved storage for this page is full/blocked, or because the file was opened by double-clicking it rather than through a real web address (both are common). Your entries above still work for <strong>this tab, this session</strong> — Employment Applications and Policies &amp; Procedures will work right now — but they'll reset next time you open the file. <strong>Save as landingpage.json</strong> still works and is unaffected — reload it any time via <strong>Load landingpage.json</strong>. For settings that stick permanently, host this page at a real web address, or try freeing up space below.
+    <div style="margin-top:8px;">
+      <button class="dk-btn" onclick="clearLocalDataCache()" style="font-size:11.5px;padding:6px 12px;color:#e8a988;border-color:rgba(216,90,48,0.4);">🗑 Free up storage space (clears cached site data — not your live data)</button>
+    </div>
+  </div>
+  <div style="font-size:11.5px;color:var(--dk-text3);line-height:1.6;">
+    💡 Click <strong style="color:var(--dk-text2);">Save</strong> first, then <strong style="color:var(--dk-text2);">Save as landingpage.json</strong> to download a small file with everything above. Send that file (never this page) to other managers along with the dashboard — they open the dashboard, come to this Admin screen, and click <strong style="color:var(--dk-text2);">Load landingpage.json</strong> once. Their copy is then fully connected too.
+  </div>
+  </div>
+
+  </div>
   </div>
 
   <div id="admin-sub-sites" style="display:none;">
@@ -2165,10 +2314,13 @@ body .dk-btn.bwc-quick-on,body .dk-btn.bwc-red-btn{background:rgba(239,68,68,0.1
         <button class="dk-btn" onclick="showTab('landing')">🏠 Back to Menu</button>
       </div>
     </div>
-    <div style="background:#162230;border:1px solid #1e3040;border-radius:14px;padding:48px 32px;text-align:center;color:#64748b;">
-      <div style="font-size:48px;margin-bottom:16px;">🏢</div>
-      <div style="font-size:16px;font-weight:600;color:#94a3b8;margin-bottom:8px;">Coming Soon</div>
-      <div style="font-size:14px;line-height:1.6;">Site information and contacts will be available here.</div>
+    <div class="landing-grid">
+      <div class="landing-tile landing-tile-sv" onclick="openSiteVisits()" title="Opens Site Visits in a separate window">
+        <div class="landing-tile-icon">📍</div>
+        <div class="landing-tile-title">Site Visits</div>
+        <div class="landing-tile-sub">Record site visit notes and actions, and produce site visit reports. Opens in a separate window.</div>
+        <div class="gh-change" onclick="event.stopPropagation();setSiteVisitsUrl();">Change link</div>
+      </div>
     </div>
   </div>
 </div>
@@ -2317,65 +2469,6 @@ body .dk-btn.bwc-quick-on,body .dk-btn.bwc-red-btn{background:rgba(239,68,68,0.1
 </div>
 
 <!-- ═══ ACCESS SETUP (admin) ═══ -->
-<div class="panel dark-panel" id="panel-accesssetup" style="background:var(--dk-bg);min-height:calc(100vh - 110px);padding:24px 32px;">
-  <div style="max-width:760px;margin:0 auto;">
-  <div class="page-hdr" style="margin-bottom:16px;">
-    <div><div class="page-title" style="color:var(--dk-text);font-size:22px;">🔐 Access Setup</div><div class="page-sub" style="color:var(--dk-text2);max-width:560px;">Connects this dashboard to your live data sources. These addresses and codes are kept only in this browser — never saved inside the page itself — so this file is safe to host publicly.</div></div>
-    <div style="display:flex;gap:10px;align-items:center;">
-      <button class="dk-btn" onclick="showTab('landing')">🏠 Back to Menu</button>
-    </div>
-  </div>
-
-  <div class="access-card">
-    <div class="access-card-title">📋 Employment Applications</div>
-    <label class="access-field-lbl">Data URL (Google Apps Script)</label>
-    <input type="text" id="cfg-apps-data-url" class="access-input" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
-    <label class="access-field-lbl">Manager Access Code</label>
-    <input type="text" id="cfg-apps-access-code" class="access-input" placeholder="e.g. 5010" autocomplete="off">
-  </div>
-
-  <div class="access-card">
-    <div class="access-card-title">📜 Policies &amp; Procedures</div>
-    <label class="access-field-lbl">Policy Hub URL</label>
-    <input type="text" id="cfg-policy-hub-url" class="access-input" placeholder="https://..." autocomplete="off">
-  </div>
-
-  <div class="access-card">
-    <div class="access-card-title">📊 Wufoo Report Viewer</div>
-    <label class="access-field-lbl">Wufoo Viewer URL</label>
-    <input type="text" id="cfg-wufoo-viewer-url" class="access-input" placeholder="https://..." autocomplete="off">
-  </div>
-
-  <div class="access-card">
-    <div class="access-card-title">🎓 Induction File</div>
-    <div style="font-size:13px;color:var(--dk-text2);margin-bottom:14px;line-height:1.6;">Upload <strong style="color:var(--dk-text);">AMS_Induction.html</strong> here once. It is stored in this browser so you can view it as a manager or download and email it to candidates at any time.</div>
-    <div id="ind-file-status" style="margin-bottom:14px;font-size:13px;color:var(--dk-text2);">No file loaded.</div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-      <button class="dk-btn primary" onclick="document.getElementById('ind-file-input').click()">⬆️ Upload AMS_Induction.html</button>
-      <button class="dk-btn" onclick="clearInductionFile()" style="color:#d85a30;border-color:rgba(216,90,48,0.3);">🗑 Remove</button>
-    </div>
-    <input type="file" id="ind-file-input" accept=".html" style="display:none" onchange="loadInductionFile(this)">
-  </div>
-
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-    <button class="dk-btn primary" onclick="saveAccessSetup()">💾 Save</button>
-    <button class="dk-btn" onclick="exportAccessSetup()">⬇ Save as landingpage.json</button>
-    <button class="dk-btn" onclick="document.getElementById('import-access-setup-file').click()">⬆ Load landingpage.json</button>
-    <input type="file" id="import-access-setup-file" accept=".json" style="display:none" onchange="importAccessSetupFile(this.files[0]); this.value='';">
-    <button class="dk-btn" onclick="clearAccessSetup()" style="color:#d85a30;border-color:rgba(216,90,48,0.3);">🗑 Clear All</button>
-  </div>
-  <div id="access-storage-warning" style="display:none;background:rgba(216,90,48,0.1);border:1px solid rgba(216,90,48,0.35);border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:12px;color:#e8a988;line-height:1.6;">
-    ⚠ This browser couldn't permanently save these settings on this page — either because saved storage for this page is full/blocked, or because the file was opened by double-clicking it rather than through a real web address (both are common). Your entries above still work for <strong>this tab, this session</strong> — Employment Applications and Policies &amp; Procedures will work right now — but they'll reset next time you open the file. <strong>Save as landingpage.json</strong> still works and is unaffected — reload it any time via <strong>Load landingpage.json</strong>. For settings that stick permanently, host this page at a real web address, or try freeing up space below.
-    <div style="margin-top:8px;">
-      <button class="dk-btn" onclick="clearLocalDataCache()" style="font-size:11.5px;padding:6px 12px;color:#e8a988;border-color:rgba(216,90,48,0.4);">🗑 Free up storage space (clears cached site data — not your live data)</button>
-    </div>
-  </div>
-  <div style="font-size:11.5px;color:var(--dk-text3);line-height:1.6;">
-    💡 Click <strong style="color:var(--dk-text2);">Save</strong> first, then <strong style="color:var(--dk-text2);">Save as landingpage.json</strong> to download a small file with everything above. Send that file (never this page) to other managers along with the dashboard — they open the dashboard, come to this Admin screen, and click <strong style="color:var(--dk-text2);">Load landingpage.json</strong> once. Their copy is then fully connected too.
-  </div>
-  </div>
-</div>
-
 </div><!-- end content-wrap -->
 
 <div id="toast"></div>
@@ -4903,6 +4996,7 @@ let _navHistory = [];
 let _navSuppressPush = false;
 
 function showTab(name, el) {
+  if (name === 'accesssetup') { showTab('admin'); switchAdminTab('access'); return; }
   const activePanel = document.querySelector('.panel.active');
   const currentName = activePanel ? activePanel.id.replace(/^panel-/, '') : null;
   if (!_navSuppressPush && currentName && currentName !== name) {
@@ -4930,15 +5024,16 @@ function showTab(name, el) {
   if(name==='sites')   { renderSitesSettings(); }
   if(name==='overview') { renderOverview(); }
   if(name==='comms')   { initCommsPanel(); }
+  if(name==='mgrcomms') { initMgrCommsPanel(); }
+  if(name==='landing') { loadMgrComms(false); }
   if(name==='applications') {
     if (!amsGetAccessConfig().appsDataUrl) {
-      showToast('Employment Applications isn\'t connected yet — set it up under Admin on the landing page.', 'error');
+      showToast('Employment Applications isn\'t connected yet — set it up under Admin → Data Connections.', 'error');
       showTab('accesssetup');
       return;
     }
     loadApplicationsTab();
   }
-  if(name==='accesssetup') { renderAccessSetupForm(); }
   if(name==='siteinfo') { /* site info panel */ }
   if(name==='otherdocs') { /* other docs panel */ }
   if(name==='induction') { updateInductionFileStatus(); }
@@ -7803,7 +7898,7 @@ function renderAccessSetupForm() {
     const warn = document.getElementById('access-storage-warning');
     if (warn) warn.style.display = __amsStorageBlocked ? 'block' : 'none';
   } catch (e) {
-    alert('Access Setup could not load: ' + (e && e.message ? e.message : e));
+    alert('Data Connections could not load: ' + (e && e.message ? e.message : e));
   }
 }
 
@@ -7911,7 +8006,7 @@ function clearAccessSetup() {
 function openPolicyHub() {
   const url = amsGetAccessConfig().policyHubUrl;
   if (!url) {
-    showToast('Policy Hub isn\'t connected yet — set it up under Admin on the landing page.', 'error');
+    showToast('Policy Hub isn\'t connected yet — set it up under Admin → Data Connections.', 'error');
     showTab('accesssetup');
     return;
   }
@@ -7920,7 +8015,7 @@ function openPolicyHub() {
 function openWufooViewer() {
   const url = amsGetAccessConfig().wufooViewerUrl;
   if (!url) {
-    showToast('Wufoo Viewer isn\'t connected yet — set it up under Admin on the landing page.', 'error');
+    showToast('Wufoo Viewer isn\'t connected yet — set it up under Admin → Data Connections.', 'error');
     showTab('accesssetup');
     return;
   }
@@ -14882,7 +14977,7 @@ let adminView = 'sites';
 
 function switchAdminTab(tab) {
   adminView = tab;
-  ['sites','audit','backups'].forEach(t => {
+  ['sites','audit','backups','access'].forEach(t => {
     const sub = document.getElementById('admin-sub-'+t);
     const btn = document.getElementById('admin-tab-'+t);
     if (sub) sub.style.display = t === tab ? 'block' : 'none';
@@ -14892,6 +14987,7 @@ function switchAdminTab(tab) {
   });
   if (tab === 'backups')    renderBackupsPanel();
   if (tab === 'audit')      renderAuditPanel();
+  if (tab === 'access')     renderAccessSetupForm();
 }
 
 let reportView = 'email';
@@ -15001,7 +15097,7 @@ function updateInductionFileStatus() {
     if (meta) {
       el.innerHTML = '✅ <strong style="color:#5dcaa5;">AMS_Induction.html</strong> loaded (' + meta.kb + ' KB) — uploaded ' + meta.date;
     } else {
-      el.textContent = 'No file loaded. Go to Admin Setup to upload AMS_Induction.html.';
+      el.textContent = 'No file loaded. Go to Admin → Data Connections to upload AMS_Induction.html.';
     }
   });
 }
@@ -15009,7 +15105,7 @@ function updateInductionFileStatus() {
 function openInductionPreview() {
   indDBGet('ams_induction_html', function(err, html) {
     if (!html) {
-      alert('No induction file loaded. Go to Admin Setup - Induction File and upload AMS_Induction.html first.');
+      alert('No induction file loaded. Go to Admin → Data Connections → Induction File and upload AMS_Induction.html first.');
       return;
     }
     // Replace the DOMContentLoaded init call so manager bypasses access screen entirely
@@ -15029,7 +15125,7 @@ function downloadInduction(e) {
   if (e) e.stopPropagation();
   indDBGet('ams_induction_html', function(err, html) {
     if (!html) {
-      alert('No induction file loaded. Go to Admin Setup - Induction File and upload AMS_Induction.html first.');
+      alert('No induction file loaded. Go to Admin → Data Connections → Induction File and upload AMS_Induction.html first.');
       return;
     }
     var blob = new Blob([html], {type: 'text/html'});
@@ -16354,6 +16450,49 @@ ${H1(10,'Roster Hours – Planned vs Actual')}${sec10}
   win.document.close();
 }
 
+
+// ══ GuardhouseHQ tile — opens the Guardhouse login in its own window ══
+const GUARDHOUSE_DEFAULT_URL = 'https://app.guardhousehq.com/au/account/login/';
+function getGuardhouseUrl() {
+  try { return localStorage.getItem('ams_guardhouse_url') || GUARDHOUSE_DEFAULT_URL; } catch(e) { return GUARDHOUSE_DEFAULT_URL; }
+}
+function setGuardhouseUrl() {
+  const v = prompt('Paste the GuardhouseHQ login link (starts with https://):', getGuardhouseUrl() || 'https://');
+  if (v === null) return '';
+  const url = v.trim();
+  if (!/^https:\/\/[^\s]+\.[^\s]+/i.test(url)) { showToast('That doesn\'t look like a web link — it needs to start with https://', 'error'); return ''; }
+  try { localStorage.setItem('ams_guardhouse_url', url); } catch(e) {}
+  showToast('GuardhouseHQ link saved', 'success');
+  return url;
+}
+// ══ Site Visits tile (Site Info page) — opens the Site Visits app in its own window ══
+const SITE_VISITS_DEFAULT_URL = 'https://amstandc.github.io/SiteVisits/';
+function getSiteVisitsUrl() {
+  try { return localStorage.getItem('ams_sitevisits_url') || SITE_VISITS_DEFAULT_URL; } catch(e) { return SITE_VISITS_DEFAULT_URL; }
+}
+function setSiteVisitsUrl() {
+  const v = prompt('Paste the Site Visits link (starts with https://):', getSiteVisitsUrl() || 'https://');
+  if (v === null) return '';
+  const url = v.trim();
+  if (!/^https:\/\/[^\s]+\.[^\s]+/i.test(url)) { showToast('That doesn\'t look like a web link — it needs to start with https://', 'error'); return ''; }
+  try { localStorage.setItem('ams_sitevisits_url', url); } catch(e) {}
+  showToast('Site Visits link saved', 'success');
+  return url;
+}
+function openSiteVisits() {
+  let url = getSiteVisitsUrl();
+  if (!url) { url = setSiteVisitsUrl(); if (!url) return; }
+  const w = window.open(url, 'ams_sitevisits', 'width=1280,height=900,left=100,top=70,resizable=yes,scrollbars=yes');
+  if (!w) { showToast('Pop-up blocked — allow pop-ups for this page to open Site Visits', 'error'); return; }
+  try { w.focus(); } catch(e) {}
+}
+function openGuardhouse() {
+  let url = getGuardhouseUrl();
+  if (!url) { url = setGuardhouseUrl(); if (!url) return; }
+  const w = window.open(url, 'ams_guardhouse', 'width=1280,height=900,left=80,top=60,resizable=yes,scrollbars=yes');
+  if (!w) { showToast('Pop-up blocked — allow pop-ups for this page to open GuardhouseHQ', 'error'); return; }
+  try { w.focus(); } catch(e) {}
+}
 </script>
 
 <!-- ══ MANAGER EXPORT MODAL ══ -->
@@ -16781,5 +16920,499 @@ ${H1(10,'Roster Hours – Planned vs Actual')}${sec10}
   </div>
 </div>
 
+<script>
+// ══ MANAGERS' COMMS LOG — shared between all AMS managers ═════════════════════
+// Stored through the same Apps Script the sites use, under its own channel
+// code (MGRCOMMS_CODE) so guards' Entry apps never load it.
+const MGRCOMMS_CODE = 'AMSMGR';
+const MC_PRI_COL  = { 'Routine':'#86efac','Urgent':'#fcd34d','Action Required':'#fca5a5' };
+const MC_PRI_BG   = { 'Routine':'rgba(34,197,94,0.08)','Urgent':'rgba(245,158,11,0.08)','Action Required':'rgba(239,68,68,0.08)' };
+const MC_PRI_ICON = { 'Routine':'🟢','Urgent':'🟡','Action Required':'🔴' };
+let _mcMessages   = [];
+let _mcUnreadView = new Set();   // items that were unread when the panel was opened
+let _mcLoading    = false;
+let _mcLoadedOnce = false;
+let _mcEditingId  = null;
+
+function mcEsc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function mcScriptUrl() {
+  const s = (typeof sites !== 'undefined' ? sites : []).find(x => x.scriptUrl);
+  return s ? s.scriptUrl : (localStorage.getItem('ams_wufoo_script_url') || '');
+}
+function mcMyName()       { return (localStorage.getItem('ams_mgrcomms_name') || '').trim(); }
+function saveMgrCommsName() {
+  const v = (document.getElementById('mc-author').value || '').trim();
+  try { localStorage.setItem('ams_mgrcomms_name', v); } catch(e) {}
+}
+function mcIsMine(author) {
+  const me = mcMyName().toLowerCase();
+  return !!me && String(author || '').trim().toLowerCase() === me;
+}
+function mcLoadCache() { try { return JSON.parse(localStorage.getItem('ams_mgrcomms_cache') || '[]'); } catch { return []; } }
+function mcSaveCache() { try { localStorage.setItem('ams_mgrcomms_cache', JSON.stringify(_mcMessages)); } catch(e) {} }
+function mcLoadSeen()  { try { const v = localStorage.getItem('ams_mgrcomms_seen'); return v === null ? null : new Set(JSON.parse(v)); } catch { return new Set(); } }
+function mcSaveSeen(set) { try { localStorage.setItem('ams_mgrcomms_seen', JSON.stringify([...set])); } catch(e) {} }
+
+// A message sent to one manager is shown only to the sender and that manager.
+function mcCanSee(m) { return !m.to || mcIsMine(m.author) || mcIsMine(m.to); }
+function mcVisible() { return _mcMessages.filter(m => !m.deleted && mcCanSee(m)); }
+
+// Every message and every reply is a separate "item" for unread tracking.
+function mcItems() {
+  const out = [];
+  mcVisible().forEach(m => {
+    out.push({ key: m.id, author: m.author, msg: m });
+    (m.replies || []).forEach(r => out.push({ key: r.id, author: r.author, msg: m }));
+  });
+  return out;
+}
+function mcUnreadKeys() {
+  let seen = mcLoadSeen();
+  if (seen === null) {                 // first run on this computer: existing history counts as read
+    seen = new Set(mcItems().map(i => i.key));
+    mcSaveSeen(seen);
+  }
+  return new Set(mcItems().filter(i => !seen.has(i.key) && !mcIsMine(i.author)).map(i => i.key));
+}
+function mcMarkAllSeen() {
+  const seen = mcLoadSeen() || new Set();
+  mcItems().forEach(i => seen.add(i.key));
+  mcSaveSeen(seen);
+}
+
+function updateMgrCommsBadge() {
+  const unread = mcUnreadKeys();
+  const badge = document.getElementById('mc-home-badge');
+  const sub   = document.getElementById('mc-home-sub');
+  const tile  = document.getElementById('mc-home-tile');
+  if (badge) {
+    badge.style.display = unread.size ? 'block' : 'none';
+    badge.textContent = unread.size > 1 ? unread.size + ' NEW' : 'NEW';
+  }
+  if (tile) tile.style.boxShadow = unread.size ? '0 0 0 2px rgba(239,68,68,0.55), 0 8px 26px rgba(0,0,0,0.45)' : '';
+  if (sub) {
+    const live = mcVisible();
+    if (unread.size) sub.textContent = unread.size + ' unread message' + (unread.size > 1 ? 's' : '') + ' from other managers';
+    else if (live.length) {
+      const last = live[0];
+      sub.textContent = 'Latest: ' + (last.author || '') + ' — ' + String(last.message || '').slice(0, 60) + (String(last.message||'').length > 60 ? '…' : '');
+    } else sub.textContent = 'Messages between AMS managers — post, reply and acknowledge';
+  }
+}
+
+function mcSort() {
+  const t = m => {
+    const times = [m.createdAt].concat((m.replies || []).map(r => r.createdAt));
+    return times.filter(Boolean).sort().pop() || '';
+  };
+  _mcMessages.sort((a, b) => t(b).localeCompare(t(a)));   // most recent activity first
+}
+
+function mcMergeCloud(cloud) {
+  const byId = new Map(_mcMessages.map(m => [m.id, m]));
+  (cloud || []).forEach(c => {
+    const l = byId.get(c.id);
+    if (!l || String(c.updatedAt || '') >= String(l.updatedAt || '')) byId.set(c.id, c);
+  });
+  _mcMessages = [...byId.values()];
+  mcSort();
+  mcSaveCache();
+}
+
+function mcSetStatus(msg) {
+  const el = document.getElementById('mc-status');
+  if (!el) return;
+  el.style.display = msg ? 'block' : 'none';
+  el.innerHTML = msg || '';
+}
+
+async function mcFetchCloud() {
+  const url = mcScriptUrl();
+  if (!url) throw new Error('NO_URL');
+  const resp = await fetch(url + '?siteCode=' + encodeURIComponent(MGRCOMMS_CODE) + '&t=' + Date.now());
+  const json = await resp.json();
+  if (!json.ok) throw new Error(json.error || 'Script error');
+  return (json.data && json.data.commsLog) || [];
+}
+
+async function loadMgrComms(showFeedback) {
+  if (_mcLoading) return;
+  _mcLoading = true;
+  const btn = document.getElementById('mc-refresh-btn');
+  if (btn && showFeedback) { btn.disabled = true; btn.textContent = '⏳ Loading…'; }
+  try {
+    mcMergeCloud(await mcFetchCloud());
+    _mcLoadedOnce = true;
+    mcSetStatus('');
+    if (showFeedback) showToast('Managers\' Comms up to date', 'success');
+  } catch(e) {
+    console.warn('Managers comms load failed:', e);
+    mcSetStatus(e.message === 'NO_URL'
+      ? '⚠ No cloud connection yet — add at least one site with an Apps Script URL (Site Logs/Reports → Admin → Sites).'
+      : '⚠ Couldn\'t load messages from the cloud (' + mcEsc(e.message) + '). Showing the last copy saved on this computer.');
+  } finally {
+    _mcLoading = false;
+    if (btn) { btn.disabled = false; btn.textContent = '↺ Refresh'; }
+    updateMgrCommsBadge();
+    if (document.getElementById('panel-mgrcomms')?.classList.contains('active')) { renderMgrComms(); mcBuildToList(); }
+  }
+}
+
+async function mcPush(msg, channel) {
+  const url = mcScriptUrl();
+  if (!url) throw new Error('No cloud connection — add a site with an Apps Script URL first');
+  const body = { siteCode: channel || MGRCOMMS_CODE, commsLog: [msg], deletedIds: [] };
+  try {
+    const form = new URLSearchParams();
+    form.append('payload', JSON.stringify(body));
+    const resp = await fetch(url, { method: 'POST', body: form });
+    const result = await resp.json();
+    if (!result.ok) throw new Error(result.error || 'Script error');
+    return true;
+  } catch(e) {
+    // Same no-cors fallback the site Comms Log uses
+    await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body), mode: 'no-cors' });
+    return false;
+  }
+}
+
+// Re-read the latest copy of one message before changing it, so a reply from
+// another manager a moment earlier isn't overwritten.
+async function mcFreshCopy(id) {
+  try { mcMergeCloud(await mcFetchCloud()); } catch(e) {}
+  const m = _mcMessages.find(x => x.id === id);
+  return m ? JSON.parse(JSON.stringify(m)) : null;
+}
+
+async function mcSave(msg, okText) {
+  const prev = _mcMessages.find(x => x.id === msg.id);
+  const prevCopy = prev ? JSON.parse(JSON.stringify(prev)) : null;
+  msg.updatedAt = new Date().toISOString();
+  _mcMessages = _mcMessages.filter(x => x.id !== msg.id);
+  _mcMessages.push(msg);
+  mcSort(); mcSaveCache(); renderMgrComms(); updateMgrCommsBadge();
+  try {
+    const confirmed = await mcPush(msg);
+    showToast(okText + (confirmed ? '' : ' (unconfirmed)'), 'success');
+    return true;
+  } catch(e) {
+    _mcMessages = _mcMessages.filter(x => x.id !== msg.id);
+    if (prevCopy) _mcMessages.push(prevCopy);
+    mcSort(); mcSaveCache(); renderMgrComms(); updateMgrCommsBadge();
+    showToast('Send failed: ' + e.message, 'error');
+    return false;
+  }
+}
+
+function mcRequireName() {
+  const input = document.getElementById('mc-author');
+  const name = (input.value || '').trim();
+  if (!name) { showToast('Enter your name at the top first', 'error'); input.focus(); return ''; }
+  saveMgrCommsName();
+  return name;
+}
+
+// ── Recipients ─────────────────────────────────────────────────────────────
+function mcKnownNames() {
+  const names = new Map();
+  const add = n => { n = String(n || '').trim(); if (n && !mcIsMine(n)) names.set(n.toLowerCase(), n); };
+  _mcMessages.forEach(m => { add(m.author); add(m.to); (m.replies || []).forEach(r => add(r.author)); (m.acknowledgements || []).forEach(a => add(a.name)); });
+  return [...names.values()].sort((a, b) => a.localeCompare(b));
+}
+function mcBuildToList() {
+  const sel = document.getElementById('mc-to');
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">👥 All Managers</option>' +
+    mcKnownNames().map(n => `<option value="${mcEsc(n)}">🔒 ${mcEsc(n)} only</option>`).join('') +
+    '<option value="__other__">🔒 Another manager (type name)…</option>';
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+  mcToChanged();
+}
+function mcToChanged() {
+  const sel = document.getElementById('mc-to'), other = document.getElementById('mc-to-other');
+  if (sel && other) other.style.display = sel.value === '__other__' ? 'block' : 'none';
+}
+
+// ── Attachments ────────────────────────────────────────────────────────────
+const MC_MAX_FILES = 5, MC_MAX_BYTES = 10 * 1024 * 1024;
+let _mcPendingFiles = [];
+function mcFmtSize(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+function mcFileIcon(name, type) {
+  const n = String(name).toLowerCase();
+  if ((type || '').startsWith('image/')) return '🖼';
+  if (n.endsWith('.pdf')) return '📕';
+  if (/\.(docx?|rtf|odt)$/.test(n)) return '📘';
+  if (/\.(xlsx?|csv)$/.test(n)) return '📗';
+  return '📄';
+}
+function mcFilesChanged(input) {
+  [...input.files].forEach(f => {
+    if (_mcPendingFiles.length >= MC_MAX_FILES) { showToast('Up to ' + MC_MAX_FILES + ' files per message', 'error'); return; }
+    if (f.size > MC_MAX_BYTES) { showToast(f.name + ' is over 10 MB', 'error'); return; }
+    _mcPendingFiles.push(f);
+  });
+  input.value = '';
+  mcRenderPendingFiles();
+}
+function mcRemovePending(i) { _mcPendingFiles.splice(i, 1); mcRenderPendingFiles(); }
+function mcRenderPendingFiles() {
+  const el = document.getElementById('mc-file-list');
+  if (!el) return;
+  el.innerHTML = _mcPendingFiles.map((f, i) =>
+    `<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.35);color:#c7d2fe;padding:4px 10px;border-radius:14px;font-size:12px;">
+       ${mcFileIcon(f.name, f.type)} ${mcEsc(f.name)} <span style="color:var(--dk-text3);">${mcFmtSize(f.size)}</span>
+       <span onclick="mcRemovePending(${i})" style="cursor:pointer;color:#fca5a5;font-weight:800;margin-left:2px;">✕</span></span>`).join('');
+}
+function mcReadFile(f) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error('Could not read ' + f.name)); r.readAsDataURL(f); });
+}
+async function mcOpenAttachment(attId, el) {
+  const label = el ? el.innerHTML : '';
+  try {
+    if (el) el.innerHTML = '⏳ Downloading…';
+    const url = mcScriptUrl();
+    const resp = await fetch(url + '?siteCode=' + encodeURIComponent('AMSMGRF_' + attId) + '&t=' + Date.now());
+    const json = await resp.json();
+    const rec = json.ok && json.data && (json.data.commsLog || []).find(x => x.id === attId);
+    if (!rec || !rec.data) throw new Error('File not found in the cloud');
+    const blob = await (await fetch(rec.data)).blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = rec.name || 'attachment';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  } catch(e) {
+    showToast('Couldn\'t open file: ' + e.message, 'error');
+  } finally {
+    if (el) el.innerHTML = label;
+  }
+}
+
+async function postMgrComms() {
+  const author = mcRequireName(); if (!author) return;
+  const message = document.getElementById('mc-message').value.trim();
+  if (!message && !_mcPendingFiles.length) { showToast('Enter a message or attach a file', 'error'); return; }
+  let to = document.getElementById('mc-to').value;
+  if (to === '__other__') {
+    to = (document.getElementById('mc-to-other').value || '').trim();
+    if (!to) { showToast('Type the manager\'s name to send to', 'error'); document.getElementById('mc-to-other').focus(); return; }
+  }
+  if (to && to.toLowerCase() === author.toLowerCase()) { showToast('You can\'t send a private message to yourself', 'error'); return; }
+  const now = new Date();
+  const msg = {
+    id: 'mgrc_' + now.getTime() + '_' + Math.random().toString(36).slice(2, 7),
+    date: now.toLocaleDateString('en-AU'),
+    time: now.toTimeString().slice(0, 5),
+    author,
+    priority: document.getElementById('mc-priority').value,
+    message,
+    to,
+    attachments: [],
+    replies: [],
+    acknowledgements: [],
+    createdAt: now.toISOString(),
+    fromManager: true,
+    managersOnly: true,
+  };
+  const btn = document.getElementById('mc-post-btn');
+  if (btn) { btn.disabled = true; }
+  try {
+    // Each file goes to its own cloud record, so the message list stays small
+    // and a file is only downloaded when someone opens it.
+    for (let i = 0; i < _mcPendingFiles.length; i++) {
+      const f = _mcPendingFiles[i];
+      if (btn) btn.textContent = `⏳ Uploading ${i + 1} of ${_mcPendingFiles.length}…`;
+      const attId = 'mgra' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      const data = await mcReadFile(f);
+      await mcPush({ id: attId, name: f.name, type: f.type || 'application/octet-stream', size: f.size, data,
+                     author, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }, 'AMSMGRF_' + attId);
+      msg.attachments.push({ id: attId, name: f.name, type: f.type || '', size: f.size });
+    }
+  } catch(e) {
+    showToast('File upload failed: ' + e.message, 'error');
+    if (btn) { btn.disabled = false; btn.textContent = '📤 Post to Managers'; }
+    return;
+  }
+  if (btn) btn.textContent = '⏳ Sending…';
+  const ok = await mcSave(msg, to ? '✓ Private message sent to ' + to : '✓ Message posted to managers');
+  if (btn) { btn.disabled = false; btn.textContent = '📤 Post to Managers'; }
+  if (ok) {
+    document.getElementById('mc-message').value = '';
+    document.getElementById('mc-priority').value = 'Routine';
+    document.getElementById('mc-to').value = '';
+    mcToChanged();
+    _mcPendingFiles = []; mcRenderPendingFiles();
+    mcBuildToList();
+  }
+}
+
+function mcToggleReply(id) {
+  const box = document.getElementById('mc-reply-' + id);
+  if (!box) return;
+  const open = box.style.display !== 'none';
+  box.style.display = open ? 'none' : 'block';
+  if (!open) box.querySelector('textarea').focus();
+}
+
+async function mcSendReply(id) {
+  const author = mcRequireName(); if (!author) return;
+  const ta = document.querySelector('#mc-reply-' + id + ' textarea');
+  const text = (ta.value || '').trim();
+  if (!text) { showToast('Type a reply first', 'error'); return; }
+  const msg = await mcFreshCopy(id);
+  if (!msg) return;
+  const now = new Date();
+  msg.replies = msg.replies || [];
+  msg.replies.push({ id: 'mgrr_' + now.getTime() + '_' + Math.random().toString(36).slice(2, 7), author, message: text,
+                     date: now.toLocaleDateString('en-AU'), time: now.toTimeString().slice(0, 5), createdAt: now.toISOString() });
+  await mcSave(msg, '✓ Reply sent');
+}
+
+async function mcAcknowledge(id) {
+  const author = mcRequireName(); if (!author) return;
+  const msg = await mcFreshCopy(id);
+  if (!msg) return;
+  msg.acknowledgements = msg.acknowledgements || [];
+  if (msg.acknowledgements.some(a => String(a.name).toLowerCase() === author.toLowerCase())) { showToast('You have already acknowledged this', 'info'); return; }
+  const now = new Date();
+  msg.acknowledgements.push({ name: author, date: now.toLocaleDateString('en-AU'), time: now.toTimeString().slice(0, 5), at: now.toISOString() });
+  await mcSave(msg, '✓ Acknowledged');
+}
+
+function mcStartEdit(id) { _mcEditingId = id; renderMgrComms(); }
+function mcCancelEdit()  { _mcEditingId = null; renderMgrComms(); }
+async function mcSaveEdit(id) {
+  const text = (document.getElementById('mc-edit-' + id).value || '').trim();
+  if (!text) { showToast('Message can\'t be empty', 'error'); return; }
+  const msg = await mcFreshCopy(id);
+  if (!msg) return;
+  msg.message = text;
+  msg.editedAt = new Date().toISOString();
+  _mcEditingId = null;
+  await mcSave(msg, '✓ Message updated');
+}
+
+async function mcDelete(id) {
+  const btn = document.getElementById('mc-del-' + id);
+  if (btn && btn.dataset.armed !== '1') {   // two-click confirm, no browser dialog
+    btn.dataset.armed = '1'; btn.textContent = 'Click again to delete';
+    setTimeout(() => { if (btn.isConnected) { btn.dataset.armed = ''; btn.textContent = '🗑 Delete'; } }, 4000);
+    return;
+  }
+  const msg = await mcFreshCopy(id);
+  if (!msg) return;
+  msg.deleted = true;
+  msg.deletedBy = mcMyName();
+  await mcSave(msg, '✓ Message deleted');
+}
+
+function renderMgrComms() {
+  const list = document.getElementById('mc-list');
+  if (!list) return;
+  const pri = document.getElementById('mc-priority-filter').value;
+  const unreadOnly = document.getElementById('mc-unread-only').checked;
+  let msgs = mcVisible();
+  if (pri) msgs = msgs.filter(m => m.priority === pri);
+  if (unreadOnly) msgs = msgs.filter(m => _mcUnreadView.has(m.id) || (m.replies || []).some(r => _mcUnreadView.has(r.id)));
+
+  const sub = document.getElementById('mc-sub');
+  const total = msgs.length;
+  if (sub) sub.textContent = mcVisible().length + ' message' + (mcVisible().length === 1 ? '' : 's') + ' · Shared between AMS managers · Send to everyone or one manager · Guards cannot see these messages';
+
+  if (!msgs.length) {
+    list.innerHTML = `<div style="text-align:center;padding:48px 20px;color:var(--dk-text3);font-size:14px;">${
+      _mcLoading && !_mcLoadedOnce ? '⏳ Loading messages…' : (unreadOnly || pri ? 'No messages match these filters.' : 'No messages yet — post the first one above.')}</div>`;
+    return;
+  }
+
+  list.innerHTML = msgs.map(m => {
+    const col = MC_PRI_COL[m.priority] || MC_PRI_COL.Routine;
+    const isNew = _mcUnreadView.has(m.id);
+    const mine = mcIsMine(m.author);
+    const acks = m.acknowledgements || [];
+    const iAcked = acks.some(a => mcIsMine(a.name));
+    const replies = (m.replies || []).map(r => `
+      <div style="margin-top:10px;padding:10px 12px;background:var(--dk-bg3);border:1px solid #1e3040;border-left:3px solid ${_mcUnreadView.has(r.id) ? '#ef4444' : '#334155'};border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:4px;">
+          <span style="font-weight:700;color:#c7d2fe;">↳ ${mcEsc(r.author)}${_mcUnreadView.has(r.id) ? ' <span style="background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;margin-left:4px;">NEW</span>' : ''}</span>
+          <span style="color:var(--dk-text3);">${mcEsc(r.date)} ${mcEsc(r.time)}</span>
+        </div>
+        <div style="font-size:13px;color:var(--dk-text);white-space:pre-wrap;line-height:1.5;">${mcEsc(r.message)}</div>
+      </div>`).join('');
+
+    const body = _mcEditingId === m.id
+      ? `<textarea id="mc-edit-${m.id}" style="width:100%;background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:10px 12px;border-radius:8px;font-size:14px;outline:none;resize:vertical;min-height:70px;line-height:1.5;">${mcEsc(m.message)}</textarea>
+         <div style="display:flex;gap:8px;margin-top:8px;">
+           <button onclick="mcSaveEdit('${m.id}')" style="background:rgba(99,102,241,0.2);border:1px solid rgba(99,102,241,0.55);color:#c7d2fe;padding:7px 16px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">Save</button>
+           <button onclick="mcCancelEdit()" style="background:none;border:1px solid #334155;color:var(--dk-text2);padding:7px 16px;border-radius:7px;font-size:12px;cursor:pointer;">Cancel</button>
+         </div>`
+      : `<div style="font-size:14px;color:var(--dk-text);white-space:pre-wrap;line-height:1.55;">${mcEsc(m.message)}</div>
+         ${m.editedAt ? '<div style="font-size:11px;color:var(--dk-text3);margin-top:4px;">(edited)</div>' : ''}`;
+
+    const btn = (style, onclick, label, id) =>
+      `<button ${id ? `id="${id}"` : ''} onclick="${onclick}" style="${style}padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">${label}</button>`;
+    const actions = [
+      btn('background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.4);color:#a5b4fc;', `mcToggleReply('${m.id}')`, '↩ Reply'),
+      !mine && !iAcked ? btn('background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.35);color:#86efac;', `mcAcknowledge('${m.id}')`, '✅ Acknowledge') : '',
+      mine && _mcEditingId !== m.id ? btn('background:none;border:1px solid #334155;color:var(--dk-text2);', `mcStartEdit('${m.id}')`, '✏ Edit') : '',
+      mine ? btn('background:none;border:1px solid rgba(239,68,68,0.35);color:#fca5a5;', `mcDelete('${m.id}')`, '🗑 Delete', 'mc-del-' + m.id) : '',
+    ].join('');
+
+    return `
+    <div style="background:${MC_PRI_BG[m.priority] || 'var(--dk-bg2)'};border:1px solid #1e3040;border-left:4px solid ${col};border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-weight:800;color:var(--dk-text);font-size:14px;">${mcEsc(m.author)}</span>
+          <span style="color:${col};border:1px solid ${col};font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;">${MC_PRI_ICON[m.priority] || '🟢'} ${mcEsc(m.priority || 'Routine')}</span>
+          ${m.to ? `<span style="background:rgba(168,85,247,0.15);color:#d8b4fe;border:1px solid rgba(168,85,247,0.5);font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;">🔒 ${mcIsMine(m.author) ? 'Private to ' + mcEsc(m.to) : 'Private to you'}</span>` : ''}
+          ${isNew ? '<span style="background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:7px;animation:commsPulse 0.8s infinite;">NEW</span>' : ''}
+        </div>
+        <span style="font-size:12px;color:var(--dk-text3);">${mcEsc(m.date)} ${mcEsc(m.time)}</span>
+      </div>
+      ${body}
+      ${(m.attachments || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">${m.attachments.map(a =>
+        `<button onclick="mcOpenAttachment('${a.id}', this)" title="Download" style="display:inline-flex;align-items:center;gap:6px;background:var(--dk-bg3);border:1px solid #334155;color:var(--dk-text);padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;">${mcFileIcon(a.name, a.type)} ${mcEsc(a.name)} <span style="color:var(--dk-text3);">${mcFmtSize(a.size || 0)}</span> ⬇</button>`).join('')}</div>` : ''}
+      ${acks.length ? `<div style="margin-top:10px;font-size:12px;color:#86efac;">✅ Acknowledged by ${acks.map(a => mcEsc(a.name) + ' <span style="color:var(--dk-text3);">(' + mcEsc(a.date) + ' ' + mcEsc(a.time) + ')</span>').join(', ')}</div>` : ''}
+      ${replies}
+      <div id="mc-reply-${m.id}" style="display:none;margin-top:10px;">
+        <textarea placeholder="Write a reply…" style="width:100%;background:var(--dk-bg3);border:1px solid #1e3040;color:var(--dk-text);padding:9px 12px;border-radius:8px;font-size:13px;outline:none;resize:vertical;min-height:60px;line-height:1.5;"></textarea>
+        <button onclick="mcSendReply('${m.id}')" style="margin-top:6px;background:rgba(99,102,241,0.2);border:1px solid rgba(99,102,241,0.55);color:#c7d2fe;padding:7px 16px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">📤 Send Reply</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">${actions}</div>
+    </div>`;
+  }).join('');
+}
+
+async function initMgrCommsPanel() {
+  const input = document.getElementById('mc-author');
+  if (input && !input.value) input.value = mcMyName();
+  mcBuildToList();
+  _mcUnreadView = mcUnreadKeys();
+  renderMgrComms();
+  await loadMgrComms(false);
+  // Anything that arrived with this load also counts as new for this visit
+  mcUnreadKeys().forEach(k => _mcUnreadView.add(k));
+  renderMgrComms();
+  mcMarkAllSeen();
+  updateMgrCommsBadge();
+}
+
+// Startup: show the cached copy straight away, then check the cloud.
+// Re-check every 2 minutes while the Home screen is showing.
+window.addEventListener('DOMContentLoaded', () => {
+  _mcMessages = mcLoadCache();
+  mcSort();
+  setTimeout(() => { loadMgrComms(false); }, 1500);
+  setInterval(() => {
+    if (document.hidden) return;
+    const home = document.getElementById('panel-landing');
+    if (home && home.classList.contains('active')) loadMgrComms(false);
+  }, 120000);
+});
+
+</script>
 </body>
 </html>
